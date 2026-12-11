@@ -1,0 +1,6 @@
+{
+  "name": "RAV GYM Gorakhpur",
+  "description": "RAV GYM - By Kushagra Ardhendu. A Unisex Gym at 104 G, Vikas Nagar, Near Khaitan Hospital, Gorakhpur. Your Transformation Starts Here.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
