@@ -30,6 +30,9 @@ export function Footer() {
           <a href="#services" className="hover:text-yellow-400 transition-colors">
             Services
           </a>
+          <a href="#calorie-calculator" className="hover:text-yellow-400 transition-colors">
+            Tools
+          </a>
           <a href="#pay-fees" className="hover:text-yellow-400 transition-colors">
             Pay Fees
           </a>

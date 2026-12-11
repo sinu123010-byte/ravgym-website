@@ -15,7 +15,7 @@ export function PayFeesSection() {
   const [selectedFee, setSelectedFee] = useState(DEMO_FEE_OPTIONS[0].label);
 
   const whatsappScreenshotHref = `https://wa.me/${GYM_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    `Namaste RAV GYM! Main apni ${selectedFee} fees payment ka screenshot bhej raha/rahi hoon.`
+    `Hello RAV GYM! I am sending my ${selectedFee} fee payment screenshot.`
   )}`;
 
   return (
@@ -84,7 +84,7 @@ export function PayFeesSection() {
               className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-emerald-500 px-5 py-3.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 active:scale-[0.99] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>Payment Screenshot WhatsApp Par Bhejein</span>
+              <span>Send Payment Screenshot on WhatsApp</span>
             </a>
           </div>
 

@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {AboutSection} from './components/AboutSection';
+import {CalorieAndWorkoutSection} from './components/CalorieAndWorkoutSection';
 import {ContactSection} from './components/ContactSection';
 import {FloatingActions} from './components/FloatingActions';
 import {Footer} from './components/Footer';
@@ -8,8 +9,10 @@ import {HeroSection} from './components/HeroSection';
 import {Navbar} from './components/Navbar';
 import {PayFeesSection} from './components/PayFeesSection';
 import {PlansAndProofSection} from './components/PlansAndProofSection';
+import {ProteinAndWaterSection} from './components/ProteinAndWaterSection';
 import {RulesAndTermsSection} from './components/RulesAndTermsSection';
 import {ServicesSection} from './components/ServicesSection';
+import {TimerAndProgressSection} from './components/TimerAndProgressSection';
 import {TrainersAndTimingsSection} from './components/TrainersAndTimingsSection';
 
 export default function App() {
@@ -60,6 +63,9 @@ export default function App() {
         <AboutSection />
         <PlansAndProofSection onSelectPlan={(plan) => scrollToTrialForm(plan)} />
         <ServicesSection />
+        <CalorieAndWorkoutSection />
+        <ProteinAndWaterSection />
+        <TimerAndProgressSection />
         <PayFeesSection />
         <TrainersAndTimingsSection />
         <RulesAndTermsSection />

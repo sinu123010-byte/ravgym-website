@@ -5,8 +5,8 @@ import {GYM_CONTACT} from '../data/gymData';
 const NAV_LINKS = [
   {label: 'Plans', href: '#plans'},
   {label: 'Services', href: '#services'},
+  {label: 'Tools', href: '#calorie-calculator'},
   {label: 'Pay Fees', href: '#pay-fees'},
-  {label: 'Timings', href: '#trainers'},
   {label: 'Contact', href: '#contact'},
 ];
 
@@ -102,6 +102,13 @@ export function Navbar({onJoinClick}: NavbarProps) {
                 {link.label}
               </a>
             ))}
+            <a
+              href="#trainers"
+              onClick={handleMobileNav}
+              className="rounded-md px-3 py-2.5 text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-yellow-400"
+            >
+              Trainer &amp; Timings
+            </a>
             <a
               href="#gallery"
               onClick={handleMobileNav}
