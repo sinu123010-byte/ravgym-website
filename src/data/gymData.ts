@@ -71,16 +71,17 @@ export const GYM_CONTACT = {
   tagline: 'Your Transformation Starts Here',
   slogan: 'NO EXCUSE, ONLY RESULTS',
   addressLine: '104 G, Vikas Nagar, Near Khaitan Hospital, Gorakhpur',
-  fullAddress: '104 G, Vikas Nagar, Near Khaitan Hospital, Gorakhpur, Uttar Pradesh',
-  mapSearchQuery: 'Khaitan Hospital, Vikas Nagar, Gorakhpur',
+  fullAddress:
+    '104 G, Vikas Nagar Colony, Near Khaitan Hospital, Gorakhpur, Uttar Pradesh 273007',
+  mapSearchQuery: 'RAV GYM, Vikas Nagar, Gorakhpur',
+  mapCoordinates: {lat: 26.8002427, lng: 83.3574087},
   phoneDisplay: '7007862140',
   phoneFormatted: '+91 70078 62140',
   phoneHref: 'tel:+917007862140',
   whatsappNumber: '917007862140',
   instagramHandle: '@ravgym.gorakhpur',
   instagramUrl: 'https://www.instagram.com/ravgym.gorakhpur/',
-  mapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=104+G+Vikas+Nagar+Near+Khaitan+Hospital+Gorakhpur',
+  mapsDirectionsUrl: 'https://maps.app.goo.gl/wnK8kRDezSdeZpQx9',
 };
 
 export const HERO_IMAGE = {

@@ -291,13 +291,21 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                   className="mt-0.5 h-5 w-5 shrink-0 text-yellow-400"
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-yellow-400">
                     Gym Address
                   </p>
                   <p className="mt-0.5 text-sm font-medium text-white">
-                    {GYM_CONTACT.addressLine}
+                    {GYM_CONTACT.fullAddress}
                   </p>
+                  <a
+                    href={GYM_CONTACT.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-yellow-400 hover:text-yellow-300 underline underline-offset-4"
+                  >
+                    Get Directions on Google Maps
+                  </a>
                 </div>
               </div>
 
