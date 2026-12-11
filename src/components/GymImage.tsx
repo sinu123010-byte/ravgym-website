@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Dumbbell} from 'lucide-react';
 
 interface GymImageProps {
@@ -6,6 +6,7 @@ interface GymImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  eager?: boolean;
 }
 
 export function GymImage({
@@ -13,8 +14,13 @@ export function GymImage({
   alt,
   className = '',
   fallbackLabel = 'RAV GYM Gorakhpur',
+  eager = false,
 }: GymImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError) {
     return (
@@ -36,7 +42,7 @@ export function GymImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
       onError={() => setHasError(true)}
       className={className}
     />

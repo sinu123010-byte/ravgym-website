@@ -1,5 +1,6 @@
 import {FormEvent, useState} from 'react';
 import {Calculator, CalendarDays, Dumbbell} from 'lucide-react';
+import {GymImage} from './GymImage';
 
 interface CalorieResult {
   maintenance: number;
@@ -22,6 +23,9 @@ interface ExerciseItem {
   muscleGroup: 'Chest' | 'Legs' | 'Back' | 'Shoulder' | 'Core';
   prescription: string;
   tip: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition: string;
 }
 
 const EXERCISE_LIBRARY: ExerciseItem[] = [
@@ -30,36 +34,54 @@ const EXERCISE_LIBRARY: ExerciseItem[] = [
     muscleGroup: 'Chest',
     prescription: '4 Sets x 12 Reps',
     tip: 'Keep shoulder blades retracted, feet planted flat, and lower the bar cleanly to mid-chest.',
+    imageSrc: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    imageAlt: 'Barbell bench press stations at RAV GYM Gorakhpur',
+    objectPosition: 'object-left',
   },
   {
     name: 'Squats',
     muscleGroup: 'Legs',
     prescription: '4 Sets x 12 Reps',
     tip: 'Brace your core, keep chest tall, track knees over toes, and drive smoothly through mid-foot.',
+    imageSrc: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    imageAlt: 'Squat rack and leg press training zone at RAV GYM',
+    objectPosition: 'object-center',
   },
   {
     name: 'Deadlift',
     muscleGroup: 'Back',
     prescription: '4 Sets x 10 Reps',
     tip: 'Keep the barbell close to your shins, maintain a neutral spine, and lock hips at the top.',
+    imageSrc: '/assets/aistudio/IMG-20261211-WA0105_0a8163e3.jpg',
+    imageAlt: 'Barbell and plates on the strength floor at RAV GYM',
+    objectPosition: 'object-top',
   },
   {
     name: 'Pull Ups',
     muscleGroup: 'Back',
     prescription: '3 Sets x 10 Reps',
     tip: 'Start from a dead hang, pull elbows down toward your ribs, and control the descent.',
+    imageSrc: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
+    imageAlt: 'Cable and pull-up frame station inside RAV GYM',
+    objectPosition: 'object-top',
   },
   {
     name: 'Shoulder Press',
     muscleGroup: 'Shoulder',
     prescription: '4 Sets x 12 Reps',
     tip: 'Keep glutes and abs tight so your lower back stays neutral while pressing overhead.',
+    imageSrc: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    imageAlt: 'Overhead pressing benches and machine floor at RAV GYM',
+    objectPosition: 'object-right',
   },
   {
     name: 'Plank',
     muscleGroup: 'Core',
     prescription: '3 Sets x 60 Seconds',
     tip: 'Align elbows beneath shoulders, squeeze glutes, and avoid letting hips sag or pike.',
+    imageSrc: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    imageAlt: 'Floor mat and core training space inside RAV GYM',
+    objectPosition: 'object-left',
   },
 ];
 
@@ -410,23 +432,33 @@ export function CalorieAndWorkoutSection() {
             {filteredExercises.map((ex) => (
               <article
                 key={ex.name}
-                className="flex flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-900/60 p-6"
+                className="flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/60"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-yellow-400">
-                      {ex.muscleGroup}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-zinc-200 tabular-nums">
-                      {ex.prescription}
-                    </span>
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950">
+                  <GymImage
+                    src={ex.imageSrc}
+                    alt={ex.imageAlt}
+                    className={`h-full w-full object-cover ${ex.objectPosition}`}
+                    fallbackLabel={ex.name}
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-yellow-400">
+                        {ex.muscleGroup}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-zinc-200 tabular-nums">
+                        {ex.prescription}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-2xl font-bold text-white">
+                      {ex.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                      {ex.tip}
+                    </p>
                   </div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-white">
-                    {ex.name}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                    {ex.tip}
-                  </p>
                 </div>
               </article>
             ))}

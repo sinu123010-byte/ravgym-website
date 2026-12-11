@@ -1,8 +1,15 @@
-import {ArrowRight, MessageCircle, Phone} from 'lucide-react';
+import {useEffect, useState} from 'react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import {
   CERTIFIED_TRAINER,
   GYM_CONTACT,
-  HERO_IMAGE,
+  HERO_SLIDES,
   KEY_HIGHLIGHTS,
 } from '../data/gymData';
 import {GymImage} from './GymImage';
@@ -12,21 +19,66 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({onJoinClick}: HeroSectionProps) {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   const whatsappUrl = `https://wa.me/${GYM_CONTACT.whatsappNumber}?text=${encodeURIComponent(
     'Hi RAV GYM! I want to join / book a ₹100 trial pass at Vikas Nagar, Gorakhpur.'
   )}`;
 
+  useEffect(() => {
+    if (isPaused || HERO_SLIDES.length <= 1) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const handlePrev = () => {
+    setActiveSlide(
+      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+    );
+  };
+
+  const handleNext = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
   return (
-    <section id="home" className="relative border-b border-zinc-800/80 bg-zinc-950">
+    <section
+      id="home"
+      className="relative border-b border-zinc-800/80 bg-zinc-950"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="relative overflow-hidden">
-        {/* Background Gym Photo with measured contrast scrim */}
+        {/* Background Real Gym Photos Slideshow with measured contrast scrim */}
         <div className="absolute inset-0">
-          <GymImage
-            src={HERO_IMAGE.src}
-            alt={HERO_IMAGE.alt}
-            className="h-full w-full object-cover object-center opacity-55"
-            fallbackLabel="RAV GYM Strength Floor"
-          />
+          {HERO_SLIDES.map((slide, index) => (
+            <div
+              key={slide.id}
+              aria-hidden={index !== activeSlide}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                index === activeSlide ? 'opacity-65' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <GymImage
+                src={slide.src}
+                alt={slide.alt}
+                eager={index === 0}
+                className={`h-full w-full object-cover ${
+                  slide.objectPosition ?? 'object-center'
+                }`}
+                fallbackLabel={slide.label}
+              />
+            </div>
+          ))}
           <div
             className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/88 to-zinc-950/45"
             aria-hidden="true"
@@ -37,7 +89,7 @@ export function HeroSection({onJoinClick}: HeroSectionProps) {
           />
         </div>
 
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             {/* Primary Hero Proposition */}
             <div className="lg:col-span-8">
@@ -60,7 +112,7 @@ export function HeroSection({onJoinClick}: HeroSectionProps) {
                 {GYM_CONTACT.slogan}
               </p>
 
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-200 sm:text-lg">
                 Modern strength &amp; cardio training at 104 G, Vikas Nagar, Near
                 Khaitan Hospital, Gorakhpur. Result-oriented transformation programs
                 guided by a Certified Trainer—built for beginners, athletes, and
@@ -95,9 +147,58 @@ export function HeroSection({onJoinClick}: HeroSectionProps) {
                   WhatsApp
                 </a>
               </div>
+
+              {/* Slideshow Controls Bar */}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5 backdrop-blur-sm max-w-xl">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-yellow-400">
+                    Real Gym Photo {activeSlide + 1} / {HERO_SLIDES.length}
+                  </p>
+                  <p className="truncate text-xs font-medium text-zinc-200">
+                    {HERO_SLIDES[activeSlide].label}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-1.5 mr-1" role="tablist" aria-label="Hero gym photo slides">
+                    {HERO_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeSlide}
+                        aria-label={`Show photo ${idx + 1}: ${slide.label}`}
+                        onClick={() => setActiveSlide(idx)}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          idx === activeSlide
+                            ? 'w-6 bg-yellow-400'
+                            : 'w-2 bg-zinc-600 hover:bg-zinc-400'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous gym photo"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-yellow-400 hover:text-yellow-400 transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next gym photo"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-yellow-400 hover:text-yellow-400 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
             </div>
 
-            {/* Certified Trainer Intro Card (No female trainer) */}
+            {/* Certified Trainer Intro Card */}
             <div className="lg:col-span-4">
               <a
                 href="#trainers"
@@ -108,19 +209,20 @@ export function HeroSection({onJoinClick}: HeroSectionProps) {
                     <GymImage
                       src={CERTIFIED_TRAINER.imageSrc}
                       alt={CERTIFIED_TRAINER.imageAlt}
+                      eager
                       className="h-full w-full object-cover object-top"
                       fallbackLabel={CERTIFIED_TRAINER.title}
                     />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-yellow-400">
-                      On-Floor Guidance
-                    </p>
-                    <p className="mt-0.5 font-display text-xl font-bold text-white truncate">
                       {CERTIFIED_TRAINER.title}
                     </p>
+                    <p className="mt-0.5 font-display text-xl font-bold text-white truncate">
+                      {CERTIFIED_TRAINER.name}
+                    </p>
                     <p className="mt-0.5 text-xs text-zinc-400 line-clamp-2">
-                      {CERTIFIED_TRAINER.subtitle}
+                      {CERTIFIED_TRAINER.experience}
                     </p>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {AboutSection} from './components/AboutSection';
 import {CalorieAndWorkoutSection} from './components/CalorieAndWorkoutSection';
+import {CommunityGallerySection} from './components/CommunityGallerySection';
 import {ContactSection} from './components/ContactSection';
 import {FloatingActions} from './components/FloatingActions';
 import {Footer} from './components/Footer';
@@ -71,6 +72,7 @@ export default function App() {
         <TrainersAndTimingsSection />
         <RulesAndTermsSection />
         <GallerySection />
+        <CommunityGallerySection />
         <ContactSection selectedPlan={selectedPlan} />
         <InstagramSection />
       </main>

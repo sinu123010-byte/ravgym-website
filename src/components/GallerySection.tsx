@@ -8,8 +8,8 @@ type GalleryFilter = 'All' | GalleryPhoto['category'];
 const FILTER_OPTIONS: GalleryFilter[] = [
   'All',
   'Strength Floor',
-  'Cardio & Turf',
-  'Coaching',
+  'Bench & Machines',
+  'Members & Coaching',
 ];
 
 export function GallerySection() {
@@ -33,7 +33,10 @@ export function GallerySection() {
   }, [selectedPhoto]);
 
   return (
-    <section id="gallery" className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24">
+    <section
+      id="gallery"
+      className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -79,7 +82,9 @@ export function GallerySection() {
                 <GymImage
                   src={photo.src}
                   alt={photo.alt}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                    photo.objectPosition ?? 'object-center'
+                  }`}
                   fallbackLabel={photo.title}
                 />
               </div>

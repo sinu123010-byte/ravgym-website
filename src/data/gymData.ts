@@ -24,13 +24,41 @@ export interface AddonServiceItem {
   price: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  src: string;
+  alt: string;
+  label: string;
+  objectPosition?: string;
+}
+
+export interface FacilityPhoto {
+  id: string;
+  title: string;
+  subtitle: string;
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
 export interface GalleryPhoto {
   id: string;
   title: string;
-  category: 'Strength Floor' | 'Cardio & Turf' | 'Coaching';
+  category: 'Strength Floor' | 'Bench & Machines' | 'Members & Coaching';
   caption: string;
   src: string;
   alt: string;
+  objectPosition?: string;
+}
+
+export interface CommunityMediaItem {
+  id: string;
+  memberName: string;
+  caption: string;
+  mediaType: 'image' | 'video';
+  src: string;
+  alt: string;
+  objectPosition?: string;
 }
 
 export interface TransformationCase {
@@ -84,25 +112,104 @@ export const GYM_CONTACT = {
   mapsDirectionsUrl: 'https://maps.app.goo.gl/wnK8kRDezSdeZpQx9',
 };
 
-export const HERO_IMAGE = {
-  src: '/src/assets/images/hero_rav_gym_1796929350710.jpg',
-  alt: 'RAV GYM strength floor at 104 G Vikas Nagar, Gorakhpur',
-};
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'hero-1',
+    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    alt: 'RAV GYM main strength floor with leg press, squat rack, and dumbbell racks in Gorakhpur',
+    label: 'Main Strength & Dumbbell Floor',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'hero-2',
+    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    alt: 'RAV GYM barbell bench press stations and chest fly machine zone',
+    label: 'Barbell Bench & Machine Zone',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'hero-3',
+    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
+    alt: 'RAV GYM unisex members and coach celebrating together inside the gym',
+    label: 'Unisex Training Community',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'hero-4',
+    src: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
+    alt: 'Head coach Kushagra Ardhendu with RAV GYM members on the cable machine floor',
+    label: 'Morning & Evening Coaching Squad',
+    objectPosition: 'object-top',
+  },
+];
 
-export const ABOUT_IMAGE = {
-  src: '/src/assets/images/about_gym_equipment_1796929350294.jpg',
-  alt: 'Modern strength dumbbells and weight plates at RAV GYM Gorakhpur',
-};
+export const FACILITY_PHOTOS: FacilityPhoto[] = [
+  {
+    id: 'fac-1',
+    title: 'Main Strength & Free-Weight Floor',
+    subtitle: 'Leg press, squat rack, cable station, and full dumbbell rack',
+    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    alt: 'RAV GYM main equipment floor with leg press, racks, and organized dumbbells',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'fac-2',
+    title: 'Bench Press & Upper-Body Station',
+    subtitle: 'Flat & incline barbell benches, pec-deck machine, and clean rubber flooring',
+    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    alt: 'Barbell bench press and chest-back machine stations inside RAV GYM',
+    objectPosition: 'object-center',
+  },
+];
 
 export const CERTIFIED_TRAINER = {
-  title: 'Certified Trainer',
-  subtitle: 'Led by Owner Kushagra Ardhendu',
+  name: 'Kushagra Ardhendu',
+  title: 'Head Coach & Founder',
+  experience: '8+ Years Experience',
+  specialty: 'Strength Training, Muscle Gain & Fat Loss',
+  subtitle: 'Led by Founder Kushagra Ardhendu',
   description:
     'Direct floor supervision, proper exercise form correction, and result-oriented strength, fat-loss, and athletic programming during morning and evening sessions.',
   shift: 'Morning 6:00 AM – 10:00 AM · Evening 4:00 PM – 9:00 PM',
-  imageSrc: '/src/assets/images/trainer_portrait_head_1796929351707.jpg',
-  imageAlt: 'Certified Trainer at RAV GYM Gorakhpur',
+  imageSrc: '/assets/aistudio/IMG-20261211-WA0098_8fd18c2e.jpg',
+  imageAlt: 'Kushagra Ardhendu - Head Coach and Founder at RAV GYM Gorakhpur',
 };
+
+export interface TrainerCard {
+  id: string;
+  name: string;
+  role: string;
+  experience: string;
+  specialty: string;
+  photoSrc?: string;
+  photoAlt?: string;
+}
+
+export const TRAINER_CARDS: TrainerCard[] = [
+  {
+    id: 'trainer-1',
+    name: 'Kushagra Ardhendu',
+    role: 'Head Coach & Founder',
+    experience: '8+ Years Experience',
+    specialty: 'Strength Training, Muscle Gain & Fat Loss',
+    photoSrc: '/assets/aistudio/IMG-20261211-WA0098_8fd18c2e.jpg',
+    photoAlt: 'Kushagra Ardhendu - Head Coach and Founder at RAV GYM Gorakhpur',
+  },
+  {
+    id: 'trainer-2',
+    name: 'Certified Trainer',
+    role: 'Strength & Conditioning Coach',
+    experience: 'Floor Coaching & Form Support',
+    specialty: 'Muscle Building, Hypertrophy Splits & Exercise Form Correction',
+  },
+  {
+    id: 'trainer-3',
+    name: 'Certified Trainer',
+    role: 'Athletic & Mobility Coach',
+    experience: 'Conditioning & Transformation Support',
+    specialty: 'Cardio Conditioning, Mobility Drills & Fat Loss Guidance',
+  },
+];
 
 export const KEY_HIGHLIGHTS = [
   {label: 'Morning Timings', value: '6:00 AM – 10:00 AM'},
@@ -424,42 +531,113 @@ export const TESTIMONIALS: MemberTestimonial[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'g1',
-    title: 'Main Power Rack & Barbell Floor',
+    title: 'Main Strength & Dumbbell Floor',
     category: 'Strength Floor',
-    caption: 'Calibrated Olympic bars, squat racks, and heavy-duty lifting platforms.',
-    src: '/src/assets/images/hero_rav_gym_1796929350710.jpg',
-    alt: 'Main power rack and barbell strength zone at RAV GYM Gorakhpur',
+    caption: 'Leg press, squat rack, cable station, EZ-bars, and organized dumbbell racks.',
+    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    alt: 'Main strength floor with leg press, racks, and dumbbells at RAV GYM Gorakhpur',
+    objectPosition: 'object-center',
   },
   {
     id: 'g2',
-    title: 'Deadlift & Sled Turf Zone',
-    category: 'Strength Floor',
-    caption: 'Dedicated heavy lifting platforms alongside athletic sled push lanes.',
-    src: '/src/assets/images/gallery_workout_zone_1796929352113.jpg',
-    alt: 'Athletes performing barbell deadlifts and sled pushes at RAV GYM',
+    title: 'Barbell Bench & Chest-Back Zone',
+    category: 'Bench & Machines',
+    caption: 'Flat and incline barbell bench stations alongside pec-deck and back machines.',
+    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    alt: 'Barbell bench press and upper-body machine stations at RAV GYM',
+    objectPosition: 'object-center',
   },
   {
     id: 'g3',
-    title: 'Cardio Row & 20m Sprint Track',
-    category: 'Cardio & Turf',
-    caption: 'Modern treadmills, air bikes, and sprint turf for conditioning drills.',
-    src: '/src/assets/images/gallery_cardio_turf_1796929353222.jpg',
-    alt: 'Cardio machines and 20-meter indoor sprint track at RAV GYM',
+    title: 'RAV GYM Unisex Members',
+    category: 'Members & Coaching',
+    caption: 'Friendly, disciplined unisex training community at our Vikas Nagar gym.',
+    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
+    alt: 'RAV GYM unisex members and trainer celebrating together inside the gym',
+    objectPosition: 'object-top',
   },
   {
     id: 'g4',
-    title: 'Clean Dumbbell & Plate Racks',
-    category: 'Strength Floor',
-    caption: 'Organized hex dumbbells and weight plates maintained in a clean floor.',
-    src: '/src/assets/images/about_gym_equipment_1796929350294.jpg',
-    alt: 'Neatly organized black dumbbells and weight plates at RAV GYM',
+    title: 'Evening Strength Squad',
+    category: 'Members & Coaching',
+    caption: 'Members training together on the cable crossover and power rack floor.',
+    src: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
+    alt: 'Head coach Kushagra Ardhendu and members in front of cable and rack stations',
+    objectPosition: 'object-top',
   },
   {
     id: 'g5',
-    title: 'Certified Trainer Guidance',
-    category: 'Coaching',
-    caption: 'Hands-on form correction and result-oriented supervision every shift.',
-    src: '/src/assets/images/trainer_portrait_head_1796929351707.jpg',
-    alt: 'Certified Trainer at RAV GYM Gorakhpur',
+    title: 'Head Coach Kushagra Ardhendu',
+    category: 'Members & Coaching',
+    caption: 'Direct floor supervision and form coaching from Founder Kushagra Ardhendu.',
+    src: '/assets/aistudio/IMG-20261211-WA0108_4f215ad6.jpg',
+    alt: 'Kushagra Ardhendu inside RAV GYM training floor',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'g6',
+    title: 'Motivational Wall & Bench Area',
+    category: 'Bench & Machines',
+    caption: 'Dedicated barbell bench space framed by our iconic Hanuman strength mural.',
+    src: '/assets/aistudio/IMG-20261211-WA0105_0a8163e3.jpg',
+    alt: 'Kushagra Ardhendu standing in front of RAV GYM mural and barbell bench',
+    objectPosition: 'object-top',
+  },
+];
+
+export const COMMUNITY_GALLERY_ITEMS: CommunityMediaItem[] = [
+  {
+    id: 'cg-1',
+    memberName: 'RAV GYM Unisex Batch',
+    caption: 'Morning and evening members celebrating consistency and milestones together.',
+    mediaType: 'image',
+    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
+    alt: 'Unisex members and coach at RAV GYM Gorakhpur',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'cg-2',
+    memberName: 'Evening Lifting Crew',
+    caption: 'Post-workout group check-in after heavy cable and compound sessions.',
+    mediaType: 'image',
+    src: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
+    alt: 'RAV GYM evening crew posing on the gym floor',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'cg-3',
+    memberName: 'Coach & Member Session',
+    caption: 'Focused one-on-one strength guidance near the bench and plate station.',
+    mediaType: 'image',
+    src: '/assets/aistudio/motion_photo_8196200729122445981_2fad5a7f.jpg',
+    alt: 'Coach Kushagra Ardhendu and member at RAV GYM',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'cg-4',
+    memberName: 'Vikas Nagar Main Floor',
+    caption: 'Leg press, smith rack, and dumbbell stations ready for daily training.',
+    mediaType: 'image',
+    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    alt: 'Main training floor at RAV GYM Gorakhpur',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'cg-5',
+    memberName: 'Bench & Upper-Body Floor',
+    caption: 'Clean, structured bench press and machine stations for daily hypertrophy splits.',
+    mediaType: 'image',
+    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    alt: 'Bench press and machine zone at RAV GYM',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'cg-6',
+    memberName: 'Coach Check-In',
+    caption: 'Daily form review and progress check by Head Coach Kushagra Ardhendu.',
+    mediaType: 'image',
+    src: '/assets/aistudio/IMG-20261211-WA0105_0a8163e3.jpg',
+    alt: 'Kushagra Ardhendu on the bench press floor at RAV GYM',
+    objectPosition: 'object-top',
   },
 ];

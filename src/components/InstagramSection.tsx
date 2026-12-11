@@ -5,24 +5,27 @@ import {GymImage} from './GymImage';
 const INSTAGRAM_POSTS = [
   {
     id: 'ig-1',
-    title: 'Morning Barbell Strength Session',
-    caption: 'Heavy squats and compound form coaching at the Vikas Nagar floor.',
-    src: '/src/assets/images/hero_rav_gym_1796929350710.jpg',
-    alt: 'RAV GYM morning strength workout on Instagram',
+    title: 'Main Strength & Dumbbell Floor',
+    caption: 'Leg press, squat rack, and organized dumbbells ready at Vikas Nagar.',
+    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
+    alt: 'RAV GYM main strength floor on Instagram',
+    objectPosition: 'object-center',
   },
   {
     id: 'ig-2',
-    title: 'Deadlifts & Athletic Conditioning',
+    title: 'Unisex Member Community',
     caption: 'No Excuse, Only Results. Daily transformation energy with our members.',
-    src: '/src/assets/images/gallery_workout_zone_1796929352113.jpg',
-    alt: 'Deadlift and sled conditioning training at RAV GYM',
+    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
+    alt: 'RAV GYM members and trainer on Instagram',
+    objectPosition: 'object-top',
   },
   {
     id: 'ig-3',
-    title: 'Cardio & Sprint Turf Drills',
-    caption: 'Fat-loss sprints, endurance intervals, and evening training highlights.',
-    src: '/src/assets/images/gallery_cardio_turf_1796929353222.jpg',
-    alt: 'Cardio and sprint turf workout zone at RAV GYM',
+    title: 'Barbell Bench & Machine Zone',
+    caption: 'Flat and incline barbell stations for consistent strength progression.',
+    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
+    alt: 'Barbell bench press stations at RAV GYM',
+    objectPosition: 'object-center',
   },
 ];
 
@@ -48,7 +51,7 @@ export function InstagramSection() {
           </p>
         </div>
 
-        {/* 3 Gym-Themed Instagram Post Cards */}
+        {/* 3 Real Gym-Themed Instagram Post Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {INSTAGRAM_POSTS.map((post) => (
             <a
@@ -58,11 +61,11 @@ export function InstagramSection() {
               rel="noopener noreferrer"
               className="group overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/70 hover:border-yellow-400/70 transition-colors duration-150"
             >
-              <div className="aspect-square w-full overflow-hidden bg-zinc-900">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                 <GymImage
                   src={post.src}
                   alt={post.alt}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${post.objectPosition}`}
                   fallbackLabel={post.title}
                 />
               </div>
