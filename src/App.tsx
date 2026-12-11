@@ -6,6 +6,7 @@ import {FloatingActions} from './components/FloatingActions';
 import {Footer} from './components/Footer';
 import {GallerySection} from './components/GallerySection';
 import {HeroSection} from './components/HeroSection';
+import {InstagramSection} from './components/InstagramSection';
 import {Navbar} from './components/Navbar';
 import {PayFeesSection} from './components/PayFeesSection';
 import {PlansAndProofSection} from './components/PlansAndProofSection';
@@ -71,6 +72,7 @@ export default function App() {
         <RulesAndTermsSection />
         <GallerySection />
         <ContactSection selectedPlan={selectedPlan} />
+        <InstagramSection />
       </main>
 
       <Footer />

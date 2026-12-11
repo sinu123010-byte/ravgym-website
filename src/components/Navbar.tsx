@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Menu, X} from 'lucide-react';
+import {Instagram, Menu, X} from 'lucide-react';
 import {GYM_CONTACT} from '../data/gymData';
 
 const NAV_LINKS = [
@@ -23,14 +23,14 @@ export function Navbar({onJoinClick}: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/90 bg-zinc-950/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
           className="flex flex-col leading-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
         >
-          <span className="font-display text-2xl font-extrabold tracking-tight text-yellow-400">
+          <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-yellow-400">
             {GYM_CONTACT.brandName}{' '}
-            <span className="text-sm font-semibold text-zinc-200 sm:text-base">
+            <span className="text-xs font-semibold text-zinc-200 sm:text-base">
               - {GYM_CONTACT.headerOwnerLine}
             </span>
           </span>
@@ -54,7 +54,18 @@ export function Navbar({onJoinClick}: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href={GYM_CONTACT.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow @ravgym1513 on Instagram"
+            title="Instagram @ravgym1513"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-yellow-400 hover:border-yellow-400 hover:bg-zinc-800 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+          >
+            <Instagram className="h-5 w-5" aria-hidden="true" />
+          </a>
+
           <button
             type="button"
             onClick={onJoinClick}

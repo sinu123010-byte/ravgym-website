@@ -79,8 +79,8 @@ export const GYM_CONTACT = {
   phoneFormatted: '+91 70078 62140',
   phoneHref: 'tel:+917007862140',
   whatsappNumber: '917007862140',
-  instagramHandle: '@ravgym.gorakhpur',
-  instagramUrl: 'https://www.instagram.com/ravgym.gorakhpur/',
+  instagramHandle: '@ravgym1513',
+  instagramUrl: 'https://www.instagram.com/ravgym1513',
   mapsDirectionsUrl: 'https://maps.app.goo.gl/wnK8kRDezSdeZpQx9',
 };
 
