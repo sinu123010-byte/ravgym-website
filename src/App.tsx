@@ -1,7 +1,6 @@
 import {useEffect, useState} from 'react';
-import {AboutSection} from './components/AboutSection';
+import {BmiCalculatorSection} from './components/BmiCalculatorSection';
 import {CalorieAndWorkoutSection} from './components/CalorieAndWorkoutSection';
-import {CommunityGallerySection} from './components/CommunityGallerySection';
 import {ContactSection} from './components/ContactSection';
 import {FloatingActions} from './components/FloatingActions';
 import {Footer} from './components/Footer';
@@ -62,9 +61,9 @@ export default function App() {
 
       <main>
         <HeroSection onJoinClick={() => scrollToTrialForm()} />
-        <AboutSection />
         <PlansAndProofSection onSelectPlan={(plan) => scrollToTrialForm(plan)} />
         <ServicesSection />
+        <BmiCalculatorSection onBookTrial={() => scrollToTrialForm('DAY PASS / TRIAL - ₹100')} />
         <CalorieAndWorkoutSection />
         <ProteinAndWaterSection />
         <TimerAndProgressSection />
@@ -72,7 +71,6 @@ export default function App() {
         <TrainersAndTimingsSection />
         <RulesAndTermsSection />
         <GallerySection />
-        <CommunityGallerySection />
         <ContactSection selectedPlan={selectedPlan} />
         <InstagramSection />
       </main>

@@ -38,16 +38,12 @@ export function TrainersAndTimingsSection() {
           </p>
         </div>
 
-        {/* 3 Trainer Cards: Trainer 1 (Real Photo) + 2 Cards (Photo Coming Soon) */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* 2 Trainer Cards Side-by-Side on Desktop, Stacked on Mobile */}
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
           {TRAINER_CARDS.map((trainer, index) => (
             <article
               key={trainer.id}
-              className={`flex flex-col justify-between overflow-hidden rounded-lg border ${
-                index === 0
-                  ? 'border-yellow-400/70 bg-zinc-900/90'
-                  : 'border-zinc-800 bg-zinc-900/50'
-              }`}
+              className="flex flex-col justify-between overflow-hidden rounded-lg border border-yellow-400/70 bg-zinc-900/90"
             >
               <div>
                 {trainer.photoSrc ? (
@@ -73,30 +69,45 @@ export function TrainersAndTimingsSection() {
                   </div>
                 )}
 
-                <div className="p-6">
+                <div className="p-5">
                   <p className="text-xs font-semibold text-yellow-400">
                     {trainer.role}
                   </p>
-                  <h3 className="mt-1 font-display text-3xl font-extrabold text-white">
+                  <h3 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
                     {trainer.name}
                   </h3>
-                  <p className="mt-1 font-mono text-xs font-semibold text-zinc-300">
-                    {trainer.experience}
-                  </p>
+                  {trainer.experience && (
+                    <p className="mt-1 font-mono text-xs font-semibold text-zinc-300">
+                      {trainer.experience}
+                    </p>
+                  )}
 
                   <div className="mt-4 border-t border-zinc-800 pt-4">
                     <p className="text-xs font-semibold text-zinc-400">
-                      Speciality
+                      Specialities
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-200">
-                      {trainer.specialty}
-                    </p>
+                    {trainer.specialtiesList && trainer.specialtiesList.length > 0 ? (
+                      <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                        {trainer.specialtiesList.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-md border border-yellow-400/35 bg-yellow-400/10 px-2.5 py-1 text-xs font-semibold text-yellow-300"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+                        {trainer.specialty}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
 
               {index === 0 && (
-                <div className="px-6 pb-6">
+                <div className="px-5 pb-5">
                   <a
                     href={trainerWhatsappHref}
                     target="_blank"

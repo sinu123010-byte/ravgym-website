@@ -51,16 +51,6 @@ export interface GalleryPhoto {
   objectPosition?: string;
 }
 
-export interface CommunityMediaItem {
-  id: string;
-  memberName: string;
-  caption: string;
-  mediaType: 'image' | 'video';
-  src: string;
-  alt: string;
-  objectPosition?: string;
-}
-
 export interface TransformationCase {
   id: string;
   memberName: string;
@@ -179,8 +169,9 @@ export interface TrainerCard {
   id: string;
   name: string;
   role: string;
-  experience: string;
+  experience?: string;
   specialty: string;
+  specialtiesList?: string[];
   photoSrc?: string;
   photoAlt?: string;
 }
@@ -191,23 +182,30 @@ export const TRAINER_CARDS: TrainerCard[] = [
     name: 'Kushagra Ardhendu',
     role: 'Head Coach & Founder',
     experience: '8+ Years Experience',
-    specialty: 'Strength Training, Muscle Gain & Fat Loss',
+    specialty:
+      'Certified Fitness Trainer, Fat Loss Specialist, Certified Nutritionist & Functional Training Expert',
+    specialtiesList: [
+      'Certified Fitness Trainer',
+      'Fat Loss Specialist',
+      'Certified Nutritionist',
+      'Functional Training Expert',
+    ],
     photoSrc: '/assets/aistudio/IMG-20261211-WA0098_8fd18c2e.jpg',
     photoAlt: 'Kushagra Ardhendu - Head Coach and Founder at RAV GYM Gorakhpur',
   },
   {
-    id: 'trainer-2',
-    name: 'Certified Trainer',
-    role: 'Strength & Conditioning Coach',
-    experience: 'Floor Coaching & Form Support',
-    specialty: 'Muscle Building, Hypertrophy Splits & Exercise Form Correction',
-  },
-  {
-    id: 'trainer-3',
-    name: 'Certified Trainer',
-    role: 'Athletic & Mobility Coach',
-    experience: 'Conditioning & Transformation Support',
-    specialty: 'Cardio Conditioning, Mobility Drills & Fat Loss Guidance',
+    id: 'trainer-prince',
+    name: 'Prince Singh',
+    role: 'Head Trainer - RAV GYM',
+    specialty:
+      'Certified Fitness Trainer, Fat Loss Specialist, Certified Nutritionist, Functional Training Expert & AEC Certified',
+    specialtiesList: [
+      'Certified Fitness Trainer',
+      'Fat Loss Specialist',
+      'Certified Nutritionist',
+      'Functional Training Expert',
+      'AEC Certified',
+    ],
   },
 ];
 
@@ -581,63 +579,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption: 'Dedicated barbell bench space framed by our iconic Hanuman strength mural.',
     src: '/assets/aistudio/IMG-20261211-WA0105_0a8163e3.jpg',
     alt: 'Kushagra Ardhendu standing in front of RAV GYM mural and barbell bench',
-    objectPosition: 'object-top',
-  },
-];
-
-export const COMMUNITY_GALLERY_ITEMS: CommunityMediaItem[] = [
-  {
-    id: 'cg-1',
-    memberName: 'RAV GYM Unisex Batch',
-    caption: 'Morning and evening members celebrating consistency and milestones together.',
-    mediaType: 'image',
-    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
-    alt: 'Unisex members and coach at RAV GYM Gorakhpur',
-    objectPosition: 'object-top',
-  },
-  {
-    id: 'cg-2',
-    memberName: 'Evening Lifting Crew',
-    caption: 'Post-workout group check-in after heavy cable and compound sessions.',
-    mediaType: 'image',
-    src: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
-    alt: 'RAV GYM evening crew posing on the gym floor',
-    objectPosition: 'object-top',
-  },
-  {
-    id: 'cg-3',
-    memberName: 'Coach & Member Session',
-    caption: 'Focused one-on-one strength guidance near the bench and plate station.',
-    mediaType: 'image',
-    src: '/assets/aistudio/motion_photo_8196200729122445981_2fad5a7f.jpg',
-    alt: 'Coach Kushagra Ardhendu and member at RAV GYM',
-    objectPosition: 'object-top',
-  },
-  {
-    id: 'cg-4',
-    memberName: 'Vikas Nagar Main Floor',
-    caption: 'Leg press, smith rack, and dumbbell stations ready for daily training.',
-    mediaType: 'image',
-    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
-    alt: 'Main training floor at RAV GYM Gorakhpur',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'cg-5',
-    memberName: 'Bench & Upper-Body Floor',
-    caption: 'Clean, structured bench press and machine stations for daily hypertrophy splits.',
-    mediaType: 'image',
-    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
-    alt: 'Bench press and machine zone at RAV GYM',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'cg-6',
-    memberName: 'Coach Check-In',
-    caption: 'Daily form review and progress check by Head Coach Kushagra Ardhendu.',
-    mediaType: 'image',
-    src: '/assets/aistudio/IMG-20261211-WA0105_0a8163e3.jpg',
-    alt: 'Kushagra Ardhendu on the bench press floor at RAV GYM',
     objectPosition: 'object-top',
   },
 ];

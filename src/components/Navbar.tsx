@@ -96,13 +96,6 @@ export function Navbar({onJoinClick}: NavbarProps) {
             >
               Home
             </a>
-            <a
-              href="#about"
-              onClick={handleMobileNav}
-              className="rounded-md px-3 py-2.5 text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-yellow-400"
-            >
-              Why Choose Us
-            </a>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
