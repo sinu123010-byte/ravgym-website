@@ -1,5 +1,5 @@
 import {Instagram} from 'lucide-react';
-import {GYM_CONTACT} from '../data/gymData';
+import {GYM_CONTACT, GYM_TIMINGS} from '../data/gymData';
 
 export function Footer() {
   return (
@@ -11,12 +11,21 @@ export function Footer() {
               {GYM_CONTACT.brandName}
             </span>
             <span className="text-xs font-semibold text-zinc-300">
-              {GYM_CONTACT.headerOwnerLine} · {GYM_CONTACT.gymType}
+              {GYM_CONTACT.headerOwnerLine} · {GYM_CONTACT.destinationTagline}
             </span>
           </div>
           <p className="mt-1 text-xs text-zinc-400">
-            {GYM_CONTACT.addressLine} · Morning 6:00 AM – 10:00 AM · Evening 4:00
-            PM – 9:00 PM
+            {GYM_CONTACT.addressLine} · Morning {GYM_TIMINGS.morning} · Evening{' '}
+            {GYM_TIMINGS.evening} · Sunday {GYM_TIMINGS.sunday}
+          </p>
+          <p className="mt-1.5 text-sm font-bold text-zinc-100">
+            Email:{' '}
+            <a
+              href={GYM_CONTACT.emailHref}
+              className="text-yellow-400 hover:text-yellow-300 underline underline-offset-4 break-all"
+            >
+              {GYM_CONTACT.email}
+            </a>
           </p>
           <p className="mt-1 font-display text-sm font-bold tracking-wider text-yellow-400">
             {GYM_CONTACT.slogan}
@@ -27,20 +36,29 @@ export function Footer() {
           <a href="#plans" className="hover:text-yellow-400 transition-colors">
             Plans
           </a>
-          <a href="#services" className="hover:text-yellow-400 transition-colors">
-            Services
+          <a href="#reviews" className="hover:text-yellow-400 transition-colors">
+            Reviews
           </a>
-          <a href="#calorie-calculator" className="hover:text-yellow-400 transition-colors">
+          <a
+            href="#tools"
+            className="hover:text-yellow-400 transition-colors"
+          >
             Tools
           </a>
-          <a href="#pay-fees" className="hover:text-yellow-400 transition-colors">
+          <a href="#gallery" className="hover:text-yellow-400 transition-colors">
+            Iron Room
+          </a>
+          <a
+            href="#trainers"
+            className="hover:text-yellow-400 transition-colors"
+          >
+            Trainers
+          </a>
+          <a
+            href="#pay-fees"
+            className="hover:text-yellow-400 transition-colors"
+          >
             Pay Fees
-          </a>
-          <a href="#trainers" className="hover:text-yellow-400 transition-colors">
-            Timings
-          </a>
-          <a href="#rules" className="hover:text-yellow-400 transition-colors">
-            Rules
           </a>
           <a href="#contact" className="hover:text-yellow-400 transition-colors">
             Contact
@@ -59,9 +77,9 @@ export function Footer() {
 
       <div className="mx-auto mt-6 max-w-6xl border-t border-zinc-900 px-4 pt-5 text-xs text-zinc-500 sm:px-6 lg:px-8">
         <p>
-          © {new Date().getFullYear()} {GYM_CONTACT.brandName} ({GYM_CONTACT.ownerName}) · Call / WhatsApp{' '}
-          {GYM_CONTACT.phoneDisplay}. Map features powered by Google Maps Platform
-          and subject to{' '}
+          © {new Date().getFullYear()} {GYM_CONTACT.brandName} (
+          {GYM_CONTACT.ownerName}) · Call / WhatsApp {GYM_CONTACT.phoneDisplay}.
+          Map features powered by Google Maps Platform and subject to{' '}
           <a
             href="https://maps.google.com/help/terms_maps/"
             target="_blank"

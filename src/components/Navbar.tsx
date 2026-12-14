@@ -4,9 +4,10 @@ import {GYM_CONTACT} from '../data/gymData';
 
 const NAV_LINKS = [
   {label: 'Plans', href: '#plans'},
-  {label: 'Services', href: '#services'},
-  {label: 'Tools', href: '#calorie-calculator'},
-  {label: 'Pay Fees', href: '#pay-fees'},
+  {label: 'Reviews', href: '#reviews'},
+  {label: 'Tools', href: '#tools'},
+  {label: 'Iron Room', href: '#gallery'},
+  {label: 'Trainers', href: '#trainers'},
   {label: 'Contact', href: '#contact'},
 ];
 
@@ -34,8 +35,8 @@ export function Navbar({onJoinClick}: NavbarProps) {
               - {GYM_CONTACT.headerOwnerLine}
             </span>
           </span>
-          <span className="mt-0.5 text-[10px] font-bold tracking-[0.18em] text-zinc-400">
-            {GYM_CONTACT.gymType}
+          <span className="mt-0.5 text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
+            VIKAS NAGAR, GORAKHPUR
           </span>
         </a>
 
@@ -61,7 +62,7 @@ export function Navbar({onJoinClick}: NavbarProps) {
             rel="noopener noreferrer"
             aria-label="Follow @ravgym1513 on Instagram"
             title="Instagram @ravgym1513"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-yellow-400 hover:border-yellow-400 hover:bg-zinc-800 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+            className="hover-iron-shake inline-flex h-10 w-10 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-yellow-400 hover:border-yellow-400 hover:bg-zinc-800 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
           >
             <Instagram className="h-5 w-5" aria-hidden="true" />
           </a>
@@ -69,7 +70,7 @@ export function Navbar({onJoinClick}: NavbarProps) {
           <button
             type="button"
             onClick={onJoinClick}
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-yellow-400 px-5 py-2.5 text-sm font-bold text-zinc-950 hover:bg-yellow-300 active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+            className="hover-iron-shake hidden sm:inline-flex items-center justify-center rounded-md bg-yellow-400 px-5 py-2.5 text-sm font-extrabold uppercase tracking-wider text-zinc-950 hover:bg-yellow-300 active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
           >
             Join Now
           </button>
@@ -79,7 +80,7 @@ export function Navbar({onJoinClick}: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex md:hidden items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-100 hover:border-yellow-400/60 hover:text-yellow-400 transition-colors cursor-pointer"
+            className="inline-flex md:hidden items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-100 hover:border-yellow-400/70 hover:text-yellow-400 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,18 +108,11 @@ export function Navbar({onJoinClick}: NavbarProps) {
               </a>
             ))}
             <a
-              href="#trainers"
+              href="#pay-fees"
               onClick={handleMobileNav}
               className="rounded-md px-3 py-2.5 text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-yellow-400"
             >
-              Trainer &amp; Timings
-            </a>
-            <a
-              href="#gallery"
-              onClick={handleMobileNav}
-              className="rounded-md px-3 py-2.5 text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-yellow-400"
-            >
-              Gallery
+              Pay Fees
             </a>
             <button
               type="button"
@@ -126,9 +120,9 @@ export function Navbar({onJoinClick}: NavbarProps) {
                 setMobileOpen(false);
                 onJoinClick();
               }}
-              className="mt-2 w-full rounded-md bg-yellow-400 px-4 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-yellow-300 cursor-pointer"
+              className="mt-2 w-full rounded-md bg-yellow-400 px-4 py-3 text-center text-sm font-extrabold uppercase tracking-wider text-zinc-950 hover:bg-yellow-300 cursor-pointer"
             >
-              Book Trial Pass (₹100)
+              Join Now
             </button>
           </nav>
         </div>

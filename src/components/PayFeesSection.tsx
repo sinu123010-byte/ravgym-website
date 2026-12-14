@@ -4,11 +4,15 @@ import {GYM_CONTACT} from '../data/gymData';
 import {GymImage} from './GymImage';
 
 const DEMO_FEE_OPTIONS = [
-  {id: 'basic', label: 'Basic Plan - ₹1,599/month'},
   {id: 'day-pass', label: 'Day Pass / Trial - ₹100'},
-  {id: 'transformation', label: 'Transformation Plan - ₹4,199 (3 Months)'},
-  {id: 'premium', label: 'Premium Fitness Plan - ₹7,499 (6 Months)'},
-  {id: 'athletic', label: 'Athletic Conditioning - ₹4,000'},
+  {id: 'basic', label: 'Basic Plan - ₹1,599 / Month'},
+  {id: 'transformation', label: 'Transformation Plan (BEST SELLER) - ₹4,199'},
+  {id: 'premium', label: 'Premium Fitness Plan - ₹7,499'},
+  {id: 'yearly', label: '1 Year Plan (BEST VALUE) - ₹13,000'},
+  {id: 'athletic', label: 'Athletic Conditioning Program - ₹4,000'},
+  {id: 'personal-training', label: 'Personal Training - ₹5,000 / Month'},
+  {id: 'personal-training-person', label: 'Personal Training (Per Person) - ₹5,000 / Month'},
+  {id: 'physio', label: 'Physiotherapy & Injury Rehabilitation - ₹1,000'},
 ];
 
 export function PayFeesSection() {
@@ -25,7 +29,7 @@ export function PayFeesSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-xl text-center">
-          <p className="text-xs font-semibold tracking-wide text-yellow-400">
+          <p className="text-xs font-bold tracking-widest text-yellow-400 uppercase">
             UPI Fee Payment · Demo
           </p>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -33,12 +37,11 @@ export function PayFeesSection() {
           </h2>
         </div>
 
-        <div className="mx-auto mt-10 max-w-md rounded-xl border border-yellow-400/50 bg-zinc-900/90 p-6 text-center sm:p-8">
+        <div className="mx-auto mt-10 max-w-md rounded-xl border border-yellow-400/50 bg-zinc-900/90 p-6 text-center shadow-[0_0_24px_rgba(250,204,21,0.12)] sm:p-8">
           <p className="font-display text-2xl font-bold tracking-wide text-yellow-400 sm:text-3xl">
             Scan to Pay - Demo
           </p>
 
-          {/* Centered Big & Clear QR Code inside White Box */}
           <div className="mx-auto mt-6 inline-flex items-center justify-center rounded-xl bg-white p-4 shadow-lg sm:p-5">
             <GymImage
               src="/assets/aistudio/IMG-20261211-WA0008_4637f65d.jpg"
@@ -48,7 +51,6 @@ export function PayFeesSection() {
             />
           </div>
 
-          {/* Plan Selector for accurate demo fee text */}
           <div className="mt-5">
             <label htmlFor="demo-fee-plan" className="sr-only">
               Select fee plan
@@ -81,7 +83,7 @@ export function PayFeesSection() {
               href={whatsappScreenshotHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-emerald-500 px-5 py-3.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 active:scale-[0.99] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              className="hover-iron-shake inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-emerald-500 px-5 py-3.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 active:scale-[0.99] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Send Payment Screenshot on WhatsApp</span>

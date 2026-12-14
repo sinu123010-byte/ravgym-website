@@ -1,20 +1,21 @@
 import {useEffect, useState} from 'react';
-import {BmiCalculatorSection} from './components/BmiCalculatorSection';
-import {CalorieAndWorkoutSection} from './components/CalorieAndWorkoutSection';
 import {ContactSection} from './components/ContactSection';
+import {FitnessToolsSection} from './components/FitnessToolsSection';
 import {FloatingActions} from './components/FloatingActions';
 import {Footer} from './components/Footer';
 import {GallerySection} from './components/GallerySection';
+import {HallOfFameSection} from './components/HallOfFameSection';
 import {HeroSection} from './components/HeroSection';
 import {InstagramSection} from './components/InstagramSection';
 import {Navbar} from './components/Navbar';
 import {PayFeesSection} from './components/PayFeesSection';
-import {PlansAndProofSection} from './components/PlansAndProofSection';
-import {ProteinAndWaterSection} from './components/ProteinAndWaterSection';
+import {PlansSection} from './components/PlansSection';
+import {RevealSection} from './components/RevealSection';
+import {ReviewsSection} from './components/ReviewsSection';
 import {RulesAndTermsSection} from './components/RulesAndTermsSection';
-import {ServicesSection} from './components/ServicesSection';
-import {TimerAndProgressSection} from './components/TimerAndProgressSection';
+import {TimingsBanner} from './components/TimingsBanner';
 import {TrainersAndTimingsSection} from './components/TrainersAndTimingsSection';
+import {TransformationsSection} from './components/TransformationsSection';
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState('');
@@ -41,14 +42,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       {mapsQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-zinc-900 border-b border-yellow-400 text-zinc-100 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
+              className="underline font-semibold text-yellow-400 hover:text-yellow-300"
             >
               maps developer site
             </a>{' '}
@@ -60,19 +61,60 @@ export default function App() {
       <Navbar onJoinClick={() => scrollToTrialForm()} />
 
       <main>
+        {/* 1. Hero */}
         <HeroSection onJoinClick={() => scrollToTrialForm()} />
-        <PlansAndProofSection onSelectPlan={(plan) => scrollToTrialForm(plan)} />
-        <ServicesSection />
-        <BmiCalculatorSection onBookTrial={() => scrollToTrialForm('DAY PASS / TRIAL - ₹100')} />
-        <CalorieAndWorkoutSection />
-        <ProteinAndWaterSection />
-        <TimerAndProgressSection />
-        <PayFeesSection />
-        <TrainersAndTimingsSection />
-        <RulesAndTermsSection />
-        <GallerySection />
-        <ContactSection selectedPlan={selectedPlan} />
-        <InstagramSection />
+
+        {/* 2. Gym Timings */}
+        <TimingsBanner />
+
+        {/* 3. PLANS (Strictly 9 Approved Plans) */}
+        <RevealSection>
+          <PlansSection />
+        </RevealSection>
+
+        {/* 4. REVIEWS */}
+        <RevealSection>
+          <ReviewsSection />
+        </RevealSection>
+
+        {/* 5. Transformations */}
+        <RevealSection>
+          <TransformationsSection />
+        </RevealSection>
+
+        {/* 6. 6 Sequential Fitness & Nutrition Tools */}
+        <RevealSection>
+          <FitnessToolsSection />
+        </RevealSection>
+
+        {/* 7. Hall of Fame / Iron Room / Trainers / Fees / Rules / Contact / Footer */}
+        <RevealSection>
+          <HallOfFameSection />
+        </RevealSection>
+
+        <RevealSection>
+          <GallerySection />
+        </RevealSection>
+
+        <RevealSection>
+          <TrainersAndTimingsSection />
+        </RevealSection>
+
+        <RevealSection>
+          <PayFeesSection />
+        </RevealSection>
+
+        <RevealSection>
+          <RulesAndTermsSection />
+        </RevealSection>
+
+        <RevealSection>
+          <ContactSection selectedPlan={selectedPlan} />
+        </RevealSection>
+
+        <RevealSection>
+          <InstagramSection />
+        </RevealSection>
       </main>
 
       <Footer />

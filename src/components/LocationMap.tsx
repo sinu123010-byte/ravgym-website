@@ -85,7 +85,6 @@ export function LocationMap() {
         ) {
           window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
         }
-        // Keep exact coordinates from the shared Google Maps link
       }
     };
 
@@ -98,7 +97,7 @@ export function LocationMap() {
 
   if (mapFailed) {
     return (
-      <div className="flex h-[380px] flex-col items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 p-6 text-center">
+      <div className="flex h-[380px] flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center">
         <MapPin className="h-8 w-8 text-yellow-400 mb-3" aria-hidden="true" />
         <p className="font-display text-2xl font-bold text-white">
           {GYM_CONTACT.brandName} · Vikas Nagar, Gorakhpur
@@ -110,7 +109,7 @@ export function LocationMap() {
           href={GYM_CONTACT.mapsDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-md bg-yellow-400 px-5 py-2.5 text-xs font-bold text-zinc-950 hover:bg-yellow-300 transition-colors"
+          className="hover-iron-shake mt-5 inline-flex items-center gap-2 rounded-md bg-yellow-400 px-5 py-2.5 text-xs font-bold text-zinc-950 hover:bg-yellow-300 transition-colors"
         >
           <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
           Get Directions
@@ -122,7 +121,7 @@ export function LocationMap() {
   const center = {lat: resolvedPlace.lat, lng: resolvedPlace.lng};
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
+    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
       <div className="h-[380px] w-full">
         <GoogleMap
           key={`${center.lat},${center.lng}`}
@@ -179,7 +178,7 @@ export function LocationMap() {
           href={GYM_CONTACT.mapsDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md bg-yellow-400 px-3.5 py-2 text-xs font-bold text-zinc-950 hover:bg-yellow-300 transition-colors whitespace-nowrap shrink-0"
+          className="hover-iron-shake inline-flex items-center gap-1.5 rounded-md bg-yellow-400 px-3.5 py-2 text-xs font-bold text-zinc-950 hover:bg-yellow-300 transition-colors whitespace-nowrap shrink-0"
         >
           <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
           Get Directions

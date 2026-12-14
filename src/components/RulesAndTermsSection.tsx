@@ -8,10 +8,10 @@ export function RulesAndTermsSection() {
       className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl rounded-lg border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
+        <div className="mx-auto max-w-3xl rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
           <div className="flex items-center gap-2 text-yellow-400">
             <FileText className="h-4 w-4" aria-hidden="true" />
-            <span className="text-xs font-semibold tracking-wide">
+            <span className="text-xs font-bold tracking-widest uppercase">
               Membership Policy
             </span>
           </div>

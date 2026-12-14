@@ -1,44 +1,12 @@
-export interface GymPlan {
+export interface UnifiedPlanItem {
   id: string;
-  name: string;
-  duration: string;
-  price: string;
-  subtitle: string;
-  highlight?: boolean;
-  features: string[];
-  ctaLabel: string;
-}
-
-export interface ServicePackage {
-  id: string;
-  code: string;
-  title: string;
-  price: string;
-  subtitle: string;
-  features: string[];
-}
-
-export interface AddonServiceItem {
-  id: string;
+  row: 'Membership' | 'Special Programs';
   name: string;
   price: string;
-}
-
-export interface HeroSlide {
-  id: string;
-  src: string;
-  alt: string;
-  label: string;
-  objectPosition?: string;
-}
-
-export interface FacilityPhoto {
-  id: string;
-  title: string;
+  period?: string;
+  badge?: string;
   subtitle: string;
-  src: string;
-  alt: string;
-  objectPosition?: string;
+  features: string[];
 }
 
 export interface GalleryPhoto {
@@ -81,90 +49,6 @@ export interface MemberTestimonial {
   quote: string;
 }
 
-export const GYM_CONTACT = {
-  brandName: 'RAV GYM',
-  ownerName: 'KUSHAGRA ARDHENDU',
-  headerOwnerLine: 'By: Kushagra Ardhendu',
-  gymType: 'A UNISEX GYM',
-  tagline: 'Your Transformation Starts Here',
-  slogan: 'NO EXCUSE, ONLY RESULTS',
-  addressLine: '104 G, Vikas Nagar, Near Khaitan Hospital, Gorakhpur',
-  fullAddress:
-    '104 G, Vikas Nagar Colony, Near Khaitan Hospital, Gorakhpur, Uttar Pradesh 273007',
-  mapSearchQuery: 'RAV GYM, Vikas Nagar, Gorakhpur',
-  mapCoordinates: {lat: 26.8002427, lng: 83.3574087},
-  phoneDisplay: '7007862140',
-  phoneFormatted: '+91 70078 62140',
-  phoneHref: 'tel:+917007862140',
-  whatsappNumber: '917007862140',
-  instagramHandle: '@ravgym1513',
-  instagramUrl: 'https://www.instagram.com/ravgym1513',
-  mapsDirectionsUrl: 'https://maps.app.goo.gl/wnK8kRDezSdeZpQx9',
-};
-
-export const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: 'hero-1',
-    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
-    alt: 'RAV GYM main strength floor with leg press, squat rack, and dumbbell racks in Gorakhpur',
-    label: 'Main Strength & Dumbbell Floor',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'hero-2',
-    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
-    alt: 'RAV GYM barbell bench press stations and chest fly machine zone',
-    label: 'Barbell Bench & Machine Zone',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'hero-3',
-    src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
-    alt: 'RAV GYM unisex members and coach celebrating together inside the gym',
-    label: 'Unisex Training Community',
-    objectPosition: 'object-top',
-  },
-  {
-    id: 'hero-4',
-    src: '/assets/aistudio/IMG-20261211-WA0107_0b3d4202.jpg',
-    alt: 'Head coach Kushagra Ardhendu with RAV GYM members on the cable machine floor',
-    label: 'Morning & Evening Coaching Squad',
-    objectPosition: 'object-top',
-  },
-];
-
-export const FACILITY_PHOTOS: FacilityPhoto[] = [
-  {
-    id: 'fac-1',
-    title: 'Main Strength & Free-Weight Floor',
-    subtitle: 'Leg press, squat rack, cable station, and full dumbbell rack',
-    src: '/assets/aistudio/motion_photo_419228907756202432_9364bb87.jpg',
-    alt: 'RAV GYM main equipment floor with leg press, racks, and organized dumbbells',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'fac-2',
-    title: 'Bench Press & Upper-Body Station',
-    subtitle: 'Flat & incline barbell benches, pec-deck machine, and clean rubber flooring',
-    src: '/assets/aistudio/motion_photo_2668151687613812027_17ce4bd9.jpg',
-    alt: 'Barbell bench press and chest-back machine stations inside RAV GYM',
-    objectPosition: 'object-center',
-  },
-];
-
-export const CERTIFIED_TRAINER = {
-  name: 'Kushagra Ardhendu',
-  title: 'Head Coach & Founder',
-  experience: '8+ Years Experience',
-  specialty: 'Strength Training, Muscle Gain & Fat Loss',
-  subtitle: 'Led by Founder Kushagra Ardhendu',
-  description:
-    'Direct floor supervision, proper exercise form correction, and result-oriented strength, fat-loss, and athletic programming during morning and evening sessions.',
-  shift: 'Morning 6:00 AM – 10:00 AM · Evening 4:00 PM – 9:00 PM',
-  imageSrc: '/assets/aistudio/IMG-20261211-WA0098_8fd18c2e.jpg',
-  imageAlt: 'Kushagra Ardhendu - Head Coach and Founder at RAV GYM Gorakhpur',
-};
-
 export interface TrainerCard {
   id: string;
   name: string;
@@ -176,6 +60,240 @@ export interface TrainerCard {
   photoAlt?: string;
 }
 
+export const GYM_CONTACT = {
+  brandName: 'RAV GYM',
+  ownerName: 'Kushagra Ardhendu',
+  ownerNameUpper: 'KUSHAGRA ARDHENDU',
+  headerOwnerLine: 'By: Kushagra Ardhendu',
+  tagline: 'Your Transformation Starts Here',
+  slogan: 'NO EXCUSE, JUST RESULTS',
+  destinationTagline: "Gorakhpur's Premium Fitness Destination",
+  addressLine: '104 G, Vikas Nagar, Near Khaitan Hospital, Gorakhpur',
+  fullAddress:
+    '104 G, Vikas Nagar Colony, Near Khaitan Hospital, Gorakhpur, Uttar Pradesh 273007',
+  mapSearchQuery: 'RAV GYM, Vikas Nagar, Gorakhpur',
+  mapCoordinates: {lat: 26.8002427, lng: 83.3574087},
+  phoneDisplay: '7007862140',
+  phoneFormatted: '+91 70078 62140',
+  phoneHref: 'tel:+917007862140',
+  whatsappNumber: '917007862140',
+  email: 'ravgymbykushagraardhendu@gmail.com',
+  emailHref: 'mailto:ravgymbykushagraardhendu@gmail.com',
+  instagramHandle: '@ravgym1513',
+  instagramUrl: 'https://www.instagram.com/ravgym1513',
+  mapsDirectionsUrl: 'https://maps.app.goo.gl/wnK8kRDezSdeZpQx9',
+};
+
+export const GYM_TIMINGS = {
+  morning: '5:00 AM - 10:00 AM',
+  evening: '4:00 PM - 9:00 PM',
+  sunday: '6:00 AM - 10:00 AM',
+};
+
+export const REAL_STATS = [
+  {
+    id: 'members',
+    target: 100,
+    suffix: '+',
+    label: 'Active Members',
+    detail: 'Training consistently across morning & evening batches',
+  },
+  {
+    id: 'trainers',
+    target: 2,
+    suffix: '',
+    label: 'Expert Trainers',
+    detail: 'Hands-on floor coaching by Kushagra Ardhendu & Prince Singh',
+  },
+  {
+    id: 'trust',
+    target: 2,
+    suffix: '+',
+    label: 'Years of Trust',
+    detail: 'Trusted strength & transformation community in Vikas Nagar',
+  },
+];
+
+// Strictly ONLY these 9 Plans (5 Membership + 4 Special Programs). Fitness & Assessment Services deleted.
+export const UNIFIED_PLANS: UnifiedPlanItem[] = [
+  // Membership Plans
+  {
+    id: 'plan-day-pass',
+    row: 'Membership',
+    name: 'Day Pass / Trial',
+    price: '₹100',
+    period: '/ Day',
+    subtitle: 'Full-Floor Single Session Trial Pass',
+    features: [
+      'Full Gym & Cardio Floor Access',
+      '1-Day Guided Strength Session',
+      'Equipment & Facility Walkthrough',
+      'Trainer Form Check Included',
+    ],
+  },
+  {
+    id: 'plan-basic',
+    row: 'Membership',
+    name: 'Basic Plan',
+    price: '₹1,599',
+    period: '/ Month',
+    subtitle: 'Full Gym & Strength Floor Access',
+    features: [
+      'Full Gym Equipment Access',
+      'Strength & Cardio Training',
+      'Floor Coaching Support',
+      'Morning, Evening & Sunday Batches',
+    ],
+  },
+  {
+    id: 'plan-transformation',
+    row: 'Membership',
+    name: 'Transformation Plan',
+    price: '₹4,199',
+    period: '/ 3 Months',
+    badge: 'BEST SELLER',
+    subtitle: 'Steady Strength & Fat Loss Momentum',
+    features: [
+      'Full Gym & Cardio Access',
+      'Structured Workout Split Guidance',
+      'BMI & Progress Check-Ins',
+      'Save Over Monthly Billing',
+    ],
+  },
+  {
+    id: 'plan-premium',
+    row: 'Membership',
+    name: 'Premium Fitness Plan',
+    price: '₹7,499',
+    period: '/ 6 Months',
+    subtitle: 'Serious Body Recomposition & Muscle Gain',
+    features: [
+      'Full Gym & Free Weights Access',
+      'Customized Workout Split Plan',
+      'Exercise Form Correction Support',
+      'Lower Effective Monthly Cost',
+    ],
+  },
+  {
+    id: 'plan-1-year',
+    row: 'Membership',
+    name: '1 Year Plan',
+    price: '₹13,000',
+    period: '/ Year',
+    badge: 'BEST VALUE',
+    subtitle: 'Serious Body Recomposition & Muscle Gain',
+    features: [
+      'Full Gym & Free Weights Access',
+      'Customized Workout Split Plan',
+      'Exercise Form Correction Support',
+      'Lower Effective Monthly Cost',
+    ],
+  },
+
+  // Special Programs
+  {
+    id: 'prog-athletic',
+    row: 'Special Programs',
+    name: 'Athletic Conditioning Program',
+    price: '₹4,000',
+    subtitle: 'Speed, Power & Explosive Sports Conditioning',
+    features: [
+      'Plyometric & Agility Drills',
+      'Power-Based Strength Work',
+      'Speed & Velocity Conditioning',
+      'Ideal for Sports Athletes',
+    ],
+  },
+  {
+    id: 'prog-pt',
+    row: 'Special Programs',
+    name: 'Personal Training',
+    price: '₹5,000 / Month',
+    subtitle: 'Dedicated 1-on-1 Coaching & Accountability',
+    features: [
+      'One-to-One Supervised Workouts',
+      'Custom Workout + Diet Guidance',
+      'Strict Rep & Form Correction',
+      'Fast, Measurable Progress',
+    ],
+  },
+  {
+    id: 'prog-pt-person',
+    row: 'Special Programs',
+    name: 'Personal Training (Per Person)',
+    price: '₹5,000 / Month',
+    subtitle: 'Semi-Private Focused Coaching Session',
+    features: [
+      'Per-Person Custom Progression',
+      'Strength & Fat Loss Focus',
+      'Coach Spot & Load Tracking',
+      'Consistent Weekly Reviews',
+    ],
+  },
+  {
+    id: 'prog-physio',
+    row: 'Special Programs',
+    name: 'Physiotherapy & Injury Rehabilitation',
+    price: '₹1,000',
+    subtitle: 'Mobility, Form Recovery & Safe Lifting',
+    features: [
+      'Joint Mobility & Stability Assessment',
+      'Post-Injury Rehab Drills',
+      'Safe Lifting Mechanics Correction',
+      'Pain-Free Strength Return',
+    ],
+  },
+];
+
+// Strictly ONLY these 9 Plans for ContactSection enquiry dropdown
+export const MEMBERSHIP_PLANS = [
+  {id: 'day-pass', name: 'Day Pass / Trial', duration: '1 Day', price: '₹100'},
+  {id: 'basic', name: 'Basic Plan', duration: '1 Month', price: '₹1,599'},
+  {
+    id: 'transformation',
+    name: 'Transformation Plan (BEST SELLER)',
+    duration: '3 Months',
+    price: '₹4,199',
+  },
+  {
+    id: 'premium',
+    name: 'Premium Fitness Plan',
+    duration: '6 Months',
+    price: '₹7,499',
+  },
+  {
+    id: 'yearly',
+    name: '1 Year Plan (BEST VALUE)',
+    duration: '1 Year',
+    price: '₹13,000',
+  },
+  {
+    id: 'athletic',
+    name: 'Athletic Conditioning Program',
+    duration: 'Program',
+    price: '₹4,000',
+  },
+  {
+    id: 'personal-training',
+    name: 'Personal Training',
+    duration: 'Per Month',
+    price: '₹5,000 / Month',
+  },
+  {
+    id: 'personal-training-person',
+    name: 'Personal Training (Per Person)',
+    duration: 'Per Month',
+    price: '₹5,000 / Month',
+  },
+  {
+    id: 'physio',
+    name: 'Physiotherapy & Injury Rehabilitation',
+    duration: 'Program',
+    price: '₹1,000',
+  },
+];
+
+// Exactly 2 Trainers — No 3rd trainer added
 export const TRAINER_CARDS: TrainerCard[] = [
   {
     id: 'trainer-1',
@@ -209,221 +327,40 @@ export const TRAINER_CARDS: TrainerCard[] = [
   },
 ];
 
-export const KEY_HIGHLIGHTS = [
-  {label: 'Morning Timings', value: '6:00 AM – 10:00 AM'},
-  {label: 'Evening Timings', value: '4:00 PM – 9:00 PM'},
-  {label: 'Registration Fee', value: '₹199/- Only'},
-  {label: 'Day Pass / Trial', value: '₹100 Only'},
-];
-
-export const WHY_CHOOSE_POINTS = [
-  'Certified Trainer',
-  'Result Oriented Training',
-  'Modern Strength & Cardio Equipment',
-  'Clean & Friendly Environment',
-  'Professional Guidance',
-  'Fat Loss, Muscle Gain, Fitness Transformation',
-  'Affordable Membership Plans',
-  'Longer Plan = Lower Monthly Cost',
-  'Complete Body Transformation Program',
-  'Customized Diet & Exercise Plan',
-  '4 Times Body Fat Percentage + BMI Check',
-  '4 Times Electronic Body Measurements',
-  'Advanced Workout Guidance',
-  'Priority Training Support',
-  'Long-Term Fitness Monitoring',
-];
-
-export const REGISTRATION_FEE_NOTE = 'Registration Fee: ₹199/- Only';
-
-export const MEMBERSHIP_PLANS: GymPlan[] = [
-  {
-    id: 'day-pass',
-    name: 'DAY PASS / TRIAL',
-    duration: '1 Day Trial',
-    price: '₹100',
-    subtitle: 'Best for Trial Users',
-    features: [
-      'Full Gym Access for 1 Day',
-      'Strength + Cardio Zone Access',
-      'Equipment & Floor Walkthrough',
-      'Ideal before choosing a monthly plan',
-    ],
-    ctaLabel: 'Book Trial Pass',
-  },
-  {
-    id: 'basic',
-    name: 'BASIC PLAN',
-    duration: '1 Month',
-    price: '₹1,599',
-    subtitle: 'Best for Beginners & Trial Users',
-    features: [
-      'Full Gym Access',
-      'Strength + Cardio Training',
-      'Basic Workout Guidance',
-      'General Training Support',
-      'Basic Workout & Diet Chart',
-    ],
-    ctaLabel: 'Choose Basic Plan',
-  },
-  {
-    id: 'transformation',
-    name: 'TRANSFORMATION PLAN',
-    duration: '3 Months',
-    price: '₹4,199',
-    subtitle: 'Most Popular - Best for Serious Beginners',
-    highlight: true,
-    features: [
-      'Customized Workout Plan',
-      'Personalized Diet Chart',
-      '1 Time Body Fat Percentage + BMI Check',
-      'General Training Support',
-      'Strength & Cardio Access',
-    ],
-    ctaLabel: 'Choose Transformation',
-  },
-  {
-    id: 'premium',
-    name: 'PREMIUM FITNESS PLAN',
-    duration: '6 Months',
-    price: '₹7,499',
-    subtitle: 'Best for Fitness Lovers & Muscle Building',
-    features: [
-      'Full Gym Access',
-      'Proper Workout Split Plan',
-      'Advanced Training Guidance',
-      '2 Times Body Fat Percentage + BMI Check',
-      'Electronic Body Measurements',
-      'Exercise Form Correction Support',
-      'Personalized Workout & Diet Plan',
-    ],
-    ctaLabel: 'Choose Premium Plan',
-  },
-  {
-    id: 'athletic',
-    name: 'ATHLETIC CONDITIONING PROGRAM',
-    duration: 'Program',
-    price: '₹4,000',
-    subtitle: 'Best for Athletes & Sports Persons',
-    features: [
-      'Plyometric Training',
-      'Agility Drills',
-      'Power-Based Training',
-      'Speed & Velocity Training',
-      'Sports Conditioning',
-      'Explosive Performance Development',
-    ],
-    ctaLabel: 'Join Athletic Program',
-  },
-];
-
-export const COACHING_PACKAGES: ServicePackage[] = [
-  {
-    id: 'personal-training',
-    code: 'A)',
-    title: 'PERSONAL TRAINING',
-    price: '₹9,999 / Month',
-    subtitle: 'One-to-One Premium Coaching',
-    features: [
-      'One-to-One Premium Coaching',
-      'Personal Attention',
-      'Evidence-Based Personalized Exercise Program',
-      'Proper Form Correction',
-      'Workout + Diet Guidance',
-      'Fast & Effective Results',
-      'Premium Fitness Experience',
-    ],
-  },
-  {
-    id: 'group-training',
-    code: 'B)',
-    title: 'GROUP TRAINING',
-    price: '₹5,999 / Month (Per Person)',
-    subtitle: 'Max 3 Members Only',
-    features: [
-      'Semi-Personal Attention',
-      'Motivation Through Team Training',
-      'Strength + Fat Loss Workouts',
-      'Affordable Premium Coaching',
-      'Limited Members for Better Focus',
-    ],
-  },
-  {
-    id: 'movement-performance',
-    code: 'D)',
-    title: 'MOVEMENT & PERFORMANCE TRAINING',
-    price: '₹1,000',
-    subtitle: 'Mechanics, Mobility & Injury Prevention',
-    features: [
-      'Form Correction',
-      'Mobility Training',
-      'Flexibility Training',
-      'Balance & Stability Training',
-      'Injury Prevention Guidance',
-    ],
-  },
-];
-
-export const FITNESS_TRANSFORMATION_SERVICES: AddonServiceItem[] = [
-  {
-    id: 'diet-chart',
-    name: 'Customized Fat Loss / Muscle Gain Diet Chart',
-    price: '₹500',
-  },
-  {
-    id: 'workout-plan',
-    name: 'Customized Workout Plan',
-    price: '₹500',
-  },
-  {
-    id: 'stretching',
-    name: 'Full Body Stretching (5 Sessions Included)',
-    price: '₹500 / Month',
-  },
-  {
-    id: 'bmi-check',
-    name: 'BMI, BMR, Body Fat Check',
-    price: '₹300',
-  },
-  {
-    id: 'body-measurements',
-    name: 'Electronic Body Measurements',
-    price: '₹100',
-  },
-];
-
 export const TIMINGS_SCHEDULE = {
   morning: {
-    label: 'Morning · 6:00 AM – 10:00 AM',
-    hours: '6:00 AM – 10:00 AM',
+    label: 'Morning · 5:00 AM - 10:00 AM',
+    hours: '5:00 AM - 10:00 AM',
     summary:
-      'High-focus morning floor hours for fat loss, strength splits, and athletic conditioning.',
+      'High-energy morning iron hours for fat loss, strength splits, and athletic conditioning.',
     slots: [
-      {time: '6:00 AM – 7:30 AM', focus: 'Strength & Fat Loss Morning Batch'},
-      {time: '7:30 AM – 9:00 AM', focus: 'General Floor, Cardio & Guided Form'},
-      {time: '9:00 AM – 10:00 AM', focus: 'Personal Training & Mobility Sessions'},
+      {time: '5:00 AM - 7:00 AM', focus: 'Early Iron & Strength Morning Batch'},
+      {time: '7:00 AM - 8:30 AM', focus: 'General Floor, Cardio & Guided Form'},
+      {time: '8:30 AM - 10:00 AM', focus: 'Personal Training & Mobility Sessions'},
     ],
   },
   evening: {
-    label: 'Evening · 4:00 PM – 9:00 PM',
-    hours: '4:00 PM – 9:00 PM',
+    label: 'Evening · 4:00 PM - 9:00 PM',
+    hours: '4:00 PM - 9:00 PM',
     summary:
       'Full evening coaching window for students, working professionals, and serious lifters.',
     slots: [
-      {time: '4:00 PM – 5:30 PM', focus: 'Beginners, Students & Athletic Drills'},
-      {time: '5:30 PM – 7:30 PM', focus: 'Peak Muscle Building & Transformation Batch'},
-      {time: '7:30 PM – 9:00 PM', focus: 'Strength, Cardio & Late-Evening Training'},
+      {time: '4:00 PM - 5:30 PM', focus: 'Beginners, Students & Athletic Drills'},
+      {time: '5:30 PM - 7:30 PM', focus: 'Peak Muscle Building & Transformation Batch'},
+      {time: '7:30 PM - 9:00 PM', focus: 'Strength, Cardio & Late-Evening Training'},
+    ],
+  },
+  sunday: {
+    label: 'Sunday · 6:00 AM - 10:00 AM',
+    hours: '6:00 AM - 10:00 AM',
+    summary:
+      'Open on Sundays for makeup workouts, heavy compound sessions, and mobility drills.',
+    slots: [
+      {time: '6:00 AM - 8:00 AM', focus: 'Sunday Morning Strength & Conditioning'},
+      {time: '8:00 AM - 10:00 AM', focus: 'Active Recovery, Stretching & Form Check'},
     ],
   },
 };
-
-export const IMPORTANT_NOTES = [
-  'All Supplements Available at Wholesale Prices',
-  'Treadmill Usage Limited to 10 Minutes',
-  'No Towel, No Training',
-  'Please Avoid Spending More Than 1 Hour 30 Minutes in Gym',
-  'Use Equipment & Facilities at Your Own Risk',
-];
 
 export const TERMS_AND_CONDITIONS = [
   'Fees Are Non-Refundable',
@@ -437,7 +374,7 @@ export const TRANSFORMATIONS: TransformationCase[] = [
   {
     id: 'rohan-cut',
     memberName: 'Rohan Yadav',
-    ageAndTrack: '22 yrs · Transformation Plan (3 Months)',
+    ageAndTrack: '22 yrs · Transformation Plan',
     timeframe: '12 Weeks',
     headlineMetric: '-12 kg Body Weight in 12 Weeks',
     beforeStats: {
@@ -477,7 +414,7 @@ export const TRANSFORMATIONS: TransformationCase[] = [
   {
     id: 'aman-lean',
     memberName: 'Aman Pandey',
-    ageAndTrack: '20 yrs · Premium Fitness Plan (6 Months)',
+    ageAndTrack: '20 yrs · Premium Fitness Plan',
     timeframe: '6 Months',
     headlineMetric: '+6.5 kg Lean Muscle in 6 Months',
     beforeStats: {
@@ -501,7 +438,7 @@ export const TESTIMONIALS: MemberTestimonial[] = [
     id: 'aarav',
     name: 'Aarav Verma',
     role: 'Student · Vikas Nagar, Gorakhpur',
-    planUsed: 'Transformation Plan (₹4,199 / 3 Months)',
+    planUsed: 'Transformation Plan (₹4,199)',
     outcomeMetric: '+25 kg on Squat in 10 Weeks',
     quote:
       'Having a certified trainer watch my form every evening made all the difference. The customized workout split and diet chart kept me consistent without guessing what to lift next.',
@@ -510,19 +447,19 @@ export const TESTIMONIALS: MemberTestimonial[] = [
     id: 'priya',
     name: 'Priya Srivastava',
     role: 'Working Professional · Near Khaitan Hospital',
-    planUsed: 'Personal Training (₹9,999 / Month)',
+    planUsed: 'Personal Training (₹5,000 / Month)',
     outcomeMetric: '-8 kg in 3 Months · Better Mobility',
     quote:
-      'RAV GYM is a clean, friendly unisex gym right in Vikas Nagar. The environment is disciplined and welcoming, and the regular BMI and electronic measurements kept my progress measurable.',
+      'RAV GYM is a clean, focused gym right in Vikas Nagar. The environment is disciplined and welcoming, and regular coaching kept my progress measurable.',
   },
   {
     id: 'rohit',
     name: 'Rohit Tiwari',
     role: 'Software Engineer · Gorakhpur',
-    planUsed: 'Premium Fitness Plan (₹7,499 / 6 Months)',
-    outcomeMetric: 'Consistent 6:00 AM Routine · 6 Months',
+    planUsed: 'Premium Fitness Plan (₹7,499)',
+    outcomeMetric: 'Consistent 5:30 AM Routine · 6 Months',
     quote:
-      'No excuse, only results—the morning 6 AM batch fits my office schedule perfectly. Longer plans genuinely bring the monthly cost down while keeping accountability high.',
+      'No excuse, just results—the morning 5 AM batch fits my office schedule perfectly. Longer plans genuinely bring the monthly cost down while keeping accountability high.',
   },
 ];
 
@@ -547,11 +484,11 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g3',
-    title: 'RAV GYM Unisex Members',
+    title: 'RAV GYM Members Community',
     category: 'Members & Coaching',
-    caption: 'Friendly, disciplined unisex training community at our Vikas Nagar gym.',
+    caption: 'Friendly, disciplined training community at our Vikas Nagar gym.',
     src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
-    alt: 'RAV GYM unisex members and trainer celebrating together inside the gym',
+    alt: 'RAV GYM members and trainer celebrating together inside the gym',
     objectPosition: 'object-top',
   },
   {

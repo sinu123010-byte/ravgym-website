@@ -3,16 +3,13 @@ import {APIProvider} from '@vis.gl/react-google-maps';
 import {
   CheckCircle2,
   Instagram,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
   User,
 } from 'lucide-react';
-import {
-  GYM_CONTACT,
-  MEMBERSHIP_PLANS,
-  REGISTRATION_FEE_NOTE,
-} from '../data/gymData';
+import {GYM_CONTACT, GYM_TIMINGS, MEMBERSHIP_PLANS} from '../data/gymData';
 import {LocationMap} from './LocationMap';
 
 interface TrialBooking {
@@ -32,7 +29,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [planInterest, setPlanInterest] = useState(
-    selectedPlan || 'DAY PASS / TRIAL - ₹100'
+    selectedPlan || 'Day Pass / Trial - ₹100'
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedBooking, setSavedBooking] = useState<TrialBooking | null>(() => {
@@ -104,7 +101,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
         `Hi RAV GYM! I want to join / book a session.\nName: ${savedBooking.name}\nPhone: ${savedBooking.phone}\nPlan: ${savedBooking.planInterest}`
       )}`
     : `https://wa.me/${GYM_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-        'Hi RAV GYM! I want to know more about membership plans & ₹100 Day Pass at 104 G, Vikas Nagar, Gorakhpur.'
+        'Hi RAV GYM! I want to know more about membership plans at 104 G, Vikas Nagar, Gorakhpur.'
       )}`;
 
   return (
@@ -112,7 +109,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-yellow-400">
+            <p className="text-xs font-bold tracking-widest text-yellow-400 uppercase">
               Visit &amp; Enquire
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -129,21 +126,22 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Enquiry / Trial Form + Direct Contact */}
+          {/* Left Column: Enquiry / Join Form + Direct Contact */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div
               id="trial-form"
-              className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-6"
+              className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6"
             >
-              <h3 className="font-display text-2xl font-bold text-white">
-                Book Trial Pass (₹100) / Join Now
+              <h3 className="font-display text-2xl font-extrabold text-white">
+                Join RAV GYM / Send Enquiry
               </h3>
               <p className="mt-1 text-xs font-medium text-yellow-400">
-                {REGISTRATION_FEE_NOTE} · Morning 6–10 AM · Evening 4–9 PM
+                Morning {GYM_TIMINGS.morning} · Evening {GYM_TIMINGS.evening} ·
+                Sunday {GYM_TIMINGS.sunday}
               </p>
 
               {savedBooking ? (
-                <div className="mt-5 rounded-md border border-yellow-400/40 bg-zinc-950 p-5">
+                <div className="mt-5 rounded-md border border-yellow-400/50 bg-zinc-950 p-5">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
                       className="mt-0.5 h-5 w-5 shrink-0 text-yellow-400"
@@ -169,7 +167,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                       href={whatsappTrialHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
+                      className="hover-iron-shake inline-flex items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Confirm on WhatsApp
@@ -186,7 +184,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                       }}
                       className="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-500 hover:text-white cursor-pointer"
                     >
-                      Book Another
+                      Submit Another
                     </button>
                   </div>
                 </div>
@@ -263,23 +261,33 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
 
                   <button
                     type="submit"
-                    className="w-full rounded-md bg-yellow-400 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-yellow-300 active:scale-[0.99] transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+                    className="hover-iron-shake w-full rounded-md bg-yellow-400 px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-zinc-950 hover:bg-yellow-300 active:scale-[0.99] transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
                   >
                     Submit Enquiry
                   </button>
                 </form>
               )}
+
+              <p className="mt-4 border-t border-zinc-800 pt-3.5 text-center text-xs text-zinc-300">
+                Or mail us at:{' '}
+                <a
+                  href={GYM_CONTACT.emailHref}
+                  className="font-semibold text-yellow-400 hover:text-yellow-300 underline underline-offset-4 break-all"
+                >
+                  {GYM_CONTACT.email}
+                </a>
+              </p>
             </div>
 
             {/* Direct Address, Owner, Call, WhatsApp, Instagram */}
-            <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-6 space-y-4">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-4">
               <div className="flex items-start gap-3">
                 <User
                   className="mt-0.5 h-5 w-5 shrink-0 text-yellow-400"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-semibold text-yellow-400">Owner</p>
+                  <p className="text-xs font-bold text-yellow-400">Owner</p>
                   <p className="mt-0.5 text-sm font-bold text-white">
                     {GYM_CONTACT.ownerName}
                   </p>
@@ -292,7 +300,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-yellow-400">
+                  <p className="text-xs font-bold text-yellow-400">
                     Gym Address
                   </p>
                   <p className="mt-0.5 text-sm font-medium text-white">
@@ -309,10 +317,26 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                 </div>
               </div>
 
+              <div className="flex items-start gap-3">
+                <Mail
+                  className="mt-0.5 h-5 w-5 shrink-0 text-yellow-400"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold text-yellow-400">Email</p>
+                  <a
+                    href={GYM_CONTACT.emailHref}
+                    className="mt-0.5 block text-base font-bold text-white hover:text-yellow-400 transition-colors break-all sm:text-lg"
+                  >
+                    Email: {GYM_CONTACT.email}
+                  </a>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
                 <a
                   href={GYM_CONTACT.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:border-yellow-400 hover:text-yellow-400 transition-colors whitespace-nowrap"
+                  className="hover-iron-shake inline-flex items-center justify-center gap-2 rounded-md border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:border-yellow-400 hover:text-yellow-400 transition-colors whitespace-nowrap"
                 >
                   <Phone className="h-4 w-4 text-yellow-400" aria-hidden="true" />
                   Call {GYM_CONTACT.phoneDisplay}
@@ -322,7 +346,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                   href={whatsappTrialHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
+                  className="hover-iron-shake inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp {GYM_CONTACT.phoneDisplay}
@@ -355,7 +379,7 @@ export function ContactSection({selectedPlan}: ContactSectionProps) {
                 <LocationMap />
               </APIProvider>
             ) : (
-              <div className="flex h-[360px] flex-col items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 p-6 text-center">
+              <div className="flex h-[360px] flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center">
                 <MapPin
                   className="h-8 w-8 text-yellow-400 mb-3"
                   aria-hidden="true"

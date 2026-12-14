@@ -13,8 +13,8 @@ const INSTAGRAM_POSTS = [
   },
   {
     id: 'ig-2',
-    title: 'Unisex Member Community',
-    caption: 'No Excuse, Only Results. Daily transformation energy with our members.',
+    title: 'RAV GYM Member Community',
+    caption: 'No Excuse, Just Results. Daily transformation energy with our members.',
     src: '/assets/aistudio/motion_photo_6820596552862428347_254f4633.jpg',
     alt: 'RAV GYM members and trainer on Instagram',
     objectPosition: 'object-top',
@@ -39,7 +39,7 @@ export function InstagramSection() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 text-yellow-400">
             <Instagram className="h-5 w-5" aria-hidden="true" />
-            <span className="text-xs font-semibold tracking-wide">
+            <span className="text-xs font-bold tracking-widest uppercase">
               {GYM_CONTACT.instagramHandle}
             </span>
           </div>
@@ -51,7 +51,6 @@ export function InstagramSection() {
           </p>
         </div>
 
-        {/* 3 Real Gym-Themed Instagram Post Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {INSTAGRAM_POSTS.map((post) => (
             <a
@@ -59,7 +58,7 @@ export function InstagramSection() {
               href={GYM_CONTACT.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/70 hover:border-yellow-400/70 transition-colors duration-150"
+              className="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/70 hover:border-yellow-400/70 transition-colors duration-150"
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                 <GymImage
@@ -96,7 +95,7 @@ export function InstagramSection() {
             href={GYM_CONTACT.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-yellow-400 px-7 py-4 text-base font-extrabold text-zinc-950 hover:bg-yellow-300 active:scale-[0.99] transition-all duration-150 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+            className="hover-iron-shake inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-yellow-400 px-7 py-4 text-base font-extrabold text-zinc-950 hover:bg-yellow-300 active:scale-[0.99] transition-all duration-150 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
           >
             <Instagram className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span>Follow @ravgym1513 on Instagram</span>

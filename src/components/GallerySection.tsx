@@ -40,11 +40,11 @@ export function GallerySection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-yellow-400">
+            <p className="text-xs font-bold tracking-widest text-yellow-400 uppercase">
               Inside RAV GYM
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Equipment &amp; Workout Gallery
+              Iron Room &amp; Workout Gallery
             </h2>
           </div>
 
@@ -61,7 +61,7 @@ export function GallerySection() {
                 className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === option
                     ? 'bg-yellow-400 text-zinc-950 font-bold'
-                    : 'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white'
+                    : 'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-yellow-400/60 hover:text-white'
                 }`}
               >
                 {option}
@@ -76,7 +76,7 @@ export function GallerySection() {
               key={photo.id}
               type="button"
               onClick={() => setSelectedPhoto(photo)}
-              className="group relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 cursor-pointer"
+              className="group relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 text-left hover:border-yellow-400/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 transition-colors cursor-pointer"
             >
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <GymImage
@@ -96,7 +96,7 @@ export function GallerySection() {
 
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-yellow-400">
+                  <p className="text-xs font-bold text-yellow-400">
                     {photo.category}
                   </p>
                   <p className="mt-0.5 font-display text-xl font-bold text-white truncate">
@@ -144,7 +144,7 @@ export function GallerySection() {
             </div>
 
             <div className="border-t border-zinc-800 p-5">
-              <p className="text-xs font-semibold text-yellow-400">
+              <p className="text-xs font-bold text-yellow-400">
                 {selectedPhoto.category}
               </p>
               <h3 className="mt-1 font-display text-2xl font-bold text-white">

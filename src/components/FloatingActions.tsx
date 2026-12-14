@@ -3,7 +3,7 @@ import {GYM_CONTACT} from '../data/gymData';
 
 export function FloatingActions() {
   const whatsappUrl = `https://wa.me/${GYM_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Hi RAV GYM Gorakhpur! I want to know more about memberships and the Free 1-Day Trial.'
+    'Hi RAV GYM Gorakhpur! I want to know more about memberships and training.'
   )}`;
 
   return (
@@ -14,7 +14,7 @@ export function FloatingActions() {
       <a
         href={GYM_CONTACT.phoneHref}
         aria-label="Call RAV GYM Now"
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/95 px-4 text-xs font-bold text-white shadow-lg backdrop-blur-sm hover:border-yellow-400 hover:text-yellow-400 transition-colors"
+        className="hover-iron-shake inline-flex h-11 items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/95 px-4 text-xs font-bold text-white shadow-lg backdrop-blur-sm hover:border-yellow-400 hover:text-yellow-400 transition-colors"
       >
         <Phone className="h-4 w-4 text-yellow-400" aria-hidden="true" />
         <span>Call Now</span>
@@ -25,7 +25,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with RAV GYM"
-        className="inline-flex h-11 items-center gap-2 rounded-full bg-emerald-500 px-4 text-xs font-bold text-zinc-950 shadow-lg hover:bg-emerald-400 transition-colors"
+        className="hover-iron-shake inline-flex h-11 items-center gap-2 rounded-full bg-emerald-500 px-4 text-xs font-bold text-zinc-950 shadow-lg hover:bg-emerald-400 transition-colors"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         <span>WhatsApp</span>
