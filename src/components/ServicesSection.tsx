@@ -42,7 +42,7 @@ const TRANSFORMATION_SERVICES: TransformationService[] = [
   {
     id: 'pt-plan-monthly',
     title: 'PERSONAL TRAINING (PT) PLAN',
-    price: '₹9999 / Month',
+    price: '₹9999 a Month',
     features: [
       '1-on-1 Personal Trainer',
       'Customized Workout Plan',
