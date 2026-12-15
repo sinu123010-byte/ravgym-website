@@ -8,6 +8,7 @@ interface TransformationService {
   price: string;
   subtitle?: string;
   badge?: string;
+  features?: string[];
 }
 
 const TRANSFORMATION_SERVICES: TransformationService[] = [
@@ -37,6 +38,17 @@ const TRANSFORMATION_SERVICES: TransformationService[] = [
     id: 'body-measurements',
     title: 'Electronic Body Measurements',
     price: '₹100',
+  },
+  {
+    id: 'pt-plan-monthly',
+    title: 'PERSONAL TRAINING (PT) PLAN',
+    price: '₹9999 / Month',
+    features: [
+      '1-on-1 Personal Trainer',
+      'Customized Workout Plan',
+      'Diet & Nutrition Guidance',
+      'Full Body Progress Tracking',
+    ],
   },
 ];
 
@@ -110,6 +122,20 @@ export function TransformationServicesBlock() {
               <p className="mt-4 border-t border-zinc-800 pt-4 font-mono text-3xl font-extrabold text-[#FFC46B] tabular-nums sm:text-4xl">
                 {service.price}
               </p>
+
+              {service.features && service.features.length > 0 && (
+                <ul className="mt-4 space-y-2.5 text-xs text-white">
+                  {service.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC46B]"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <a
