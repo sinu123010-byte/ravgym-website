@@ -1,4 +1,4 @@
-import {ArrowRight, Award, Check, Dumbbell, MessageCircle} from 'lucide-react';
+import {Award, Check, MessageCircle} from 'lucide-react';
 import {motion} from 'motion/react';
 import {GYM_CONTACT} from '../data/gymData';
 
@@ -44,67 +44,6 @@ const buildWhatsappHref = (title: string, price: string) =>
   `https://wa.me/${GYM_CONTACT.whatsappNumber}?text=${encodeURIComponent(
     `Hi RAV GYM! I want to book ${title} (${price}). Please share details.`
   )}`;
-
-export function PersonalTrainingHighlightCard() {
-  return (
-    <motion.article
-      initial={{opacity: 0, y: 24}}
-      whileInView={{opacity: 1, y: 0}}
-      viewport={{once: true, amount: 0.1}}
-      transition={{duration: 0.4, ease: 'easeOut'}}
-      className="relative rounded-[20px] border-2 border-[#FFC46B] bg-[#111111] p-6 shadow-[0_0_28px_rgba(255,196,107,0.2)] sm:p-8"
-    >
-      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-        <div className="min-w-0 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-3">
-            <span
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FFC46B]/70 bg-[#FFC46B]/15 text-[#FFC46B]"
-              aria-hidden="true"
-            >
-              <Dumbbell className="h-4 w-4" />
-            </span>
-            <span className="rounded-full bg-gradient-to-r from-[#FFC46B] to-[#F59E0B] px-3 py-1 text-[11px] font-extrabold tracking-wider text-black uppercase">
-              MOST POPULAR
-            </span>
-            <span className="text-xs font-extrabold tracking-widest text-[#FFC46B] uppercase">
-              1-on-1 PERSONAL ATTENTION
-            </span>
-          </div>
-
-          <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#FFC46B] uppercase sm:text-4xl">
-            Personal Training
-          </h3>
-
-          <p className="mt-2.5 text-sm leading-relaxed text-white sm:text-base">
-            Certified trainer ke saath 1-on-1 personal training - aapka goal,
-            aapka plan, fast result.
-          </p>
-        </div>
-
-        <div className="flex w-full flex-col items-start gap-4 border-t border-zinc-800 pt-5 lg:w-auto lg:min-w-[260px] lg:items-end lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-          <div className="lg:text-right">
-            <p className="text-xs font-bold tracking-wider text-white uppercase">
-              Complete Coaching Package
-            </p>
-            <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-[#FFC46B] tabular-nums sm:text-5xl">
-              ₹5999
-            </p>
-          </div>
-
-          <a
-            href={buildWhatsappHref('Personal Training', '₹5999')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover-iron-shake inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FFC46B] to-[#F59E0B] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-black transition-all hover:brightness-105 sm:text-sm"
-          >
-            <span>Book Personal Training</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
 
 export function TransformationServicesBlock() {
   return (

@@ -14,12 +14,6 @@ const TIMING_CARDS = [
     hours: GYM_TIMINGS.evening,
     days: 'Monday to Saturday',
   },
-  {
-    id: 'sunday',
-    title: 'SUNDAY',
-    hours: GYM_TIMINGS.sunday,
-    days: 'Sunday Morning Only',
-  },
 ];
 
 export function TimingsBanner() {
@@ -39,8 +33,8 @@ export function TimingsBanner() {
           </h2>
         </div>
 
-        {/* 3 Cards in one row on desktop, stacked centered on mobile */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 items-stretch">
+        {/* 2 Centered Cards evenly on desktop, stacked on mobile */}
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2 items-stretch">
           {TIMING_CARDS.map((card) => (
             <article
               key={card.id}
@@ -68,8 +62,8 @@ export function TimingsBanner() {
           ))}
         </div>
 
-        {/* Bottom: OPEN NOW - Open 7 Days A Week - Gold Gradient Button */}
-        <div className="mt-7 flex justify-center">
+        {/* Bottom: OPEN NOW - Open 6 Days A Week - Sunday Closed - Gold Gradient Banner */}
+        <div className="mt-7 flex flex-col items-center justify-center">
           <a
             href="#plans"
             className="hover-iron-shake inline-flex w-full max-w-2xl items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#FFC46B] to-[#F59E0B] px-6 py-3.5 text-center text-sm font-extrabold tracking-wide text-black shadow-[0_0_24px_rgba(255,196,107,0.25)] transition-all duration-150 hover:brightness-105 sm:text-base"
@@ -81,8 +75,12 @@ export function TimingsBanner() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-600 opacity-85" />
               <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-600 ring-2 ring-black" />
             </span>
-            <span>OPEN NOW - Open 7 Days A Week</span>
+            <span>OPEN NOW - Open 6 Days A Week - Sunday Closed</span>
           </a>
+
+          <p className="mt-3 text-center text-xs font-semibold tracking-wide text-zinc-300 sm:text-sm">
+            Sunday: Gym Closed
+          </p>
         </div>
       </div>
     </section>

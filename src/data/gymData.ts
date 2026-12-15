@@ -87,7 +87,7 @@ export const GYM_CONTACT = {
 export const GYM_TIMINGS = {
   morning: '5:00 AM - 10:00 AM',
   evening: '4:00 PM - 9:00 PM',
-  sunday: '6:00 AM - 10:00 AM',
+  sunday: 'Closed',
 };
 
 export const REAL_STATS = [
@@ -142,7 +142,7 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
       'Full Gym Equipment Access',
       'Strength & Cardio Training',
       'Floor Coaching Support',
-      'Morning, Evening & Sunday Batches',
+      'Morning & Evening Batches · Sunday Closed',
     ],
   },
   {
@@ -202,19 +202,6 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
       'Power-Based Strength Work',
       'Speed & Velocity Conditioning',
       'Ideal for Sports Athletes',
-    ],
-  },
-  {
-    id: 'prog-pt',
-    row: 'Special Programs',
-    name: 'Personal Training',
-    price: '₹5999',
-    subtitle: 'Dedicated 1-on-1 Coaching & Accountability',
-    features: [
-      'One-to-One Supervised Workouts',
-      'Custom Workout + Diet Guidance',
-      'Strict Rep & Form Correction',
-      'Fast, Measurable Progress',
     ],
   },
   {
@@ -351,14 +338,10 @@ export const TIMINGS_SCHEDULE = {
     ],
   },
   sunday: {
-    label: 'Sunday · 6:00 AM - 10:00 AM',
-    hours: '6:00 AM - 10:00 AM',
-    summary:
-      'Open on Sundays for makeup workouts, heavy compound sessions, and mobility drills.',
-    slots: [
-      {time: '6:00 AM - 8:00 AM', focus: 'Sunday Morning Strength & Conditioning'},
-      {time: '8:00 AM - 10:00 AM', focus: 'Active Recovery, Stretching & Form Check'},
-    ],
+    label: 'Sunday · Closed',
+    hours: 'Closed',
+    summary: 'Sunday: Gym Closed.',
+    slots: [],
   },
 };
 

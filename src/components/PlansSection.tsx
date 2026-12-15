@@ -1,10 +1,7 @@
 import {Check, MessageCircle} from 'lucide-react';
 import {motion} from 'motion/react';
 import {GYM_CONTACT, UNIFIED_PLANS, UnifiedPlanItem} from '../data/gymData';
-import {
-  PersonalTrainingHighlightCard,
-  TransformationServicesBlock,
-} from './ServicesSection';
+import {TransformationServicesBlock} from './ServicesSection';
 
 const PLAN_ROWS: Array<{
   rowKey: UnifiedPlanItem['row'];
@@ -70,9 +67,6 @@ export function PlansSection() {
         </div>
 
         <div className="mt-10 space-y-12">
-          {/* Top Highlight inside Plans Section: Personal Training ₹5999 */}
-          <PersonalTrainingHighlightCard />
-
           {/* Membership Plans & Special Programs */}
           {PLAN_ROWS.map(({rowKey, label}) => {
             const items = UNIFIED_PLANS.filter((item) => item.row === rowKey);
@@ -93,6 +87,8 @@ export function PlansSection() {
                   className={`grid grid-cols-1 gap-5 sm:grid-cols-2 items-stretch ${
                     items.length === 5
                       ? 'lg:grid-cols-3 xl:grid-cols-5'
+                      : items.length === 3
+                      ? 'lg:grid-cols-3'
                       : 'lg:grid-cols-4'
                   }`}
                 >
