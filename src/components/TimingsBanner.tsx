@@ -27,55 +27,62 @@ export function TimingsBanner() {
     <section
       id="timings"
       aria-label="Gym Timings"
-      className="w-full border-y-2 border-yellow-400 bg-[#0A0A0A] py-12 sm:py-16"
+      className="w-full border-y border-[#FFC46B]/50 bg-[#000000] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase">
+          <p className="text-xs font-extrabold tracking-[0.2em] text-white uppercase">
             RAV GYM - GORAKHPUR
           </p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-yellow-400 uppercase sm:text-5xl">
+          <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[#FFC46B] uppercase sm:text-5xl">
             GYM TIMINGS
           </h2>
         </div>
 
-        {/* 3 Cards in one row on desktop, stacked centered with big readable font on mobile */}
+        {/* 3 Cards in one row on desktop, stacked centered on mobile */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 items-stretch">
           {TIMING_CARDS.map((card) => (
             <article
               key={card.id}
-              className="flex h-full flex-col items-center justify-center rounded-xl border border-yellow-400 bg-zinc-950 px-6 py-7 text-center shadow-[0_0_20px_rgba(250,204,21,0.1)]"
+              className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#FFC46B]/60 bg-[#111111] p-6 text-center shadow-[0_0_20px_rgba(255,196,107,0.08)]"
             >
-              <div className="inline-flex items-center gap-2 text-yellow-400">
-                <Clock className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <h3 className="font-display text-2xl font-extrabold tracking-wider uppercase">
-                  {card.title}
-                </h3>
-              </div>
+              <span
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FFC46B]/70 bg-[#FFC46B]/15 text-[#FFC46B]"
+                aria-hidden="true"
+              >
+                <Clock className="h-5 w-5" />
+              </span>
 
-              <p className="mt-3 font-mono text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-[26px]">
+              <h3 className="mt-3 font-display text-2xl font-extrabold tracking-wider text-[#FFC46B] uppercase">
+                {card.title}
+              </h3>
+
+              <p className="mt-2 font-mono text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-[26px]">
                 {card.hours}
               </p>
 
-              <p className="mt-2 text-sm font-semibold text-zinc-300">
+              <p className="mt-1.5 text-sm font-semibold text-zinc-200">
                 {card.days}
               </p>
             </article>
           ))}
         </div>
 
-        {/* Below cards: Yellow strip with blinking green dot */}
+        {/* Bottom: OPEN NOW - Open 7 Days A Week - Gold Gradient Button */}
         <div className="mt-7 flex justify-center">
-          <div className="inline-flex w-full max-w-2xl items-center justify-center gap-3 rounded-lg bg-yellow-400 px-5 py-3.5 text-center text-sm font-extrabold tracking-wide text-zinc-950 shadow-md sm:text-base">
+          <a
+            href="#plans"
+            className="hover-iron-shake inline-flex w-full max-w-2xl items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#FFC46B] to-[#F59E0B] px-6 py-3.5 text-center text-sm font-extrabold tracking-wide text-black shadow-[0_0_24px_rgba(255,196,107,0.25)] transition-all duration-150 hover:brightness-105 sm:text-base"
+          >
             <span
               className="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center"
               aria-hidden="true"
             >
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-600 opacity-85" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-600 ring-2 ring-zinc-950" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-600 ring-2 ring-black" />
             </span>
             <span>OPEN NOW - Open 7 Days A Week</span>
-          </div>
+          </a>
         </div>
       </div>
     </section>

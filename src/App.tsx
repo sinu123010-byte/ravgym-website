@@ -6,6 +6,7 @@ import {Footer} from './components/Footer';
 import {GallerySection} from './components/GallerySection';
 import {HallOfFameSection} from './components/HallOfFameSection';
 import {HeroSection} from './components/HeroSection';
+import {ImportantNotesSection} from './components/ImportantNotesSection';
 import {InstagramSection} from './components/InstagramSection';
 import {Navbar} from './components/Navbar';
 import {PayFeesSection} from './components/PayFeesSection';
@@ -16,6 +17,7 @@ import {RulesAndTermsSection} from './components/RulesAndTermsSection';
 import {TimingsBanner} from './components/TimingsBanner';
 import {TrainersAndTimingsSection} from './components/TrainersAndTimingsSection';
 import {TransformationsSection} from './components/TransformationsSection';
+import {WhyChooseSection} from './components/WhyChooseSection';
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState('');
@@ -64,15 +66,20 @@ export default function App() {
         {/* 1. Hero */}
         <HeroSection onJoinClick={() => scrollToTrialForm()} />
 
-        {/* 2. Gym Timings */}
+        {/* 2. GYM TIMINGS (First After Hero) */}
         <TimingsBanner />
 
-        {/* 3. PLANS (Strictly 9 Approved Plans) */}
+        {/* 3. ALL PLANS & PRICES (Personal Training ₹5999 + Plans + Fitness & Transformation Services) */}
         <RevealSection>
           <PlansSection />
         </RevealSection>
 
-        {/* 4. REVIEWS */}
+        {/* 4. WHY CHOOSE RAV GYM */}
+        <RevealSection>
+          <WhyChooseSection />
+        </RevealSection>
+
+        {/* 5. REVIEWS */}
         <RevealSection>
           <ReviewsSection />
         </RevealSection>
@@ -114,6 +121,11 @@ export default function App() {
 
         <RevealSection>
           <InstagramSection />
+        </RevealSection>
+
+        {/* Important Notes / Gym Rules (Before Footer) */}
+        <RevealSection>
+          <ImportantNotesSection />
         </RevealSection>
       </main>
 

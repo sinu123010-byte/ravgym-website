@@ -208,7 +208,7 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
     id: 'prog-pt',
     row: 'Special Programs',
     name: 'Personal Training',
-    price: '₹5,000 / Month',
+    price: '₹5999',
     subtitle: 'Dedicated 1-on-1 Coaching & Accountability',
     features: [
       'One-to-One Supervised Workouts',
@@ -221,7 +221,7 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
     id: 'prog-pt-person',
     row: 'Special Programs',
     name: 'Personal Training (Per Person)',
-    price: '₹5,000 / Month',
+    price: '₹5999',
     subtitle: 'Semi-Private Focused Coaching Session',
     features: [
       'Per-Person Custom Progression',
@@ -276,14 +276,14 @@ export const MEMBERSHIP_PLANS = [
   {
     id: 'personal-training',
     name: 'Personal Training',
-    duration: 'Per Month',
-    price: '₹5,000 / Month',
+    duration: '1-on-1 Coaching',
+    price: '₹5999',
   },
   {
     id: 'personal-training-person',
     name: 'Personal Training (Per Person)',
-    duration: 'Per Month',
-    price: '₹5,000 / Month',
+    duration: '1-on-1 Coaching',
+    price: '₹5999',
   },
   {
     id: 'physio',
@@ -447,7 +447,7 @@ export const TESTIMONIALS: MemberTestimonial[] = [
     id: 'priya',
     name: 'Priya Srivastava',
     role: 'Working Professional · Near Khaitan Hospital',
-    planUsed: 'Personal Training (₹5,000 / Month)',
+    planUsed: 'Personal Training (₹5999)',
     outcomeMetric: '-8 kg in 3 Months · Better Mobility',
     quote:
       'RAV GYM is a clean, focused gym right in Vikas Nagar. The environment is disciplined and welcoming, and regular coaching kept my progress measurable.',

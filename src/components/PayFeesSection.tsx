@@ -10,8 +10,8 @@ const DEMO_FEE_OPTIONS = [
   {id: 'premium', label: 'Premium Fitness Plan - ₹7,499'},
   {id: 'yearly', label: '1 Year Plan (BEST VALUE) - ₹13,000'},
   {id: 'athletic', label: 'Athletic Conditioning Program - ₹4,000'},
-  {id: 'personal-training', label: 'Personal Training - ₹5,000 / Month'},
-  {id: 'personal-training-person', label: 'Personal Training (Per Person) - ₹5,000 / Month'},
+  {id: 'personal-training', label: 'Personal Training - ₹5999'},
+  {id: 'personal-training-person', label: 'Personal Training (Per Person) - ₹5999'},
   {id: 'physio', label: 'Physiotherapy & Injury Rehabilitation - ₹1,000'},
 ];
 
