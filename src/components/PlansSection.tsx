@@ -163,7 +163,7 @@ export function PlansSection() {
                             className="h-4 w-4 shrink-0"
                             aria-hidden="true"
                           />
-                          <span>Join on WhatsApp</span>
+                          <span>{plan.ctaLabel ?? 'Join on WhatsApp'}</span>
                         </a>
                       </motion.article>
                     );

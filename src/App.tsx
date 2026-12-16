@@ -69,7 +69,7 @@ export default function App() {
         {/* 2. GYM TIMINGS (First After Hero) */}
         <TimingsBanner />
 
-        {/* 3. ALL PLANS & PRICES (Personal Training ₹5999 + Plans + Fitness & Transformation Services) */}
+        {/* 3. ALL PLANS & PRICES (Plans + Fitness & Transformation Services) */}
         <RevealSection>
           <PlansSection />
         </RevealSection>

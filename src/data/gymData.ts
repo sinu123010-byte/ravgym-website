@@ -6,6 +6,7 @@ export interface UnifiedPlanItem {
   period?: string;
   badge?: string;
   subtitle: string;
+  ctaLabel?: string;
   features: string[];
 }
 
@@ -156,7 +157,7 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
     features: [
       'Full Gym & Cardio Access',
       'Structured Workout Split Guidance',
-      'BMI & Progress Check-Ins',
+      'BMI & Progress Check',
       'Save Over Monthly Billing',
     ],
   },
@@ -178,7 +179,7 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
     id: 'plan-1-year',
     row: 'Membership',
     name: '1 Year Plan',
-    price: '₹13,000',
+    price: '₹12,999',
     period: '/ Year',
     badge: 'BEST VALUE',
     subtitle: 'Serious Body Recomposition & Muscle Gain',
@@ -205,9 +206,24 @@ export const UNIFIED_PLANS: UnifiedPlanItem[] = [
     ],
   },
   {
+    id: 'prog-pt-plan',
+    row: 'Special Programs',
+    name: 'PERSONAL TRAINING (PT) PLAN',
+    price: '₹9999',
+    period: 'a Month',
+    subtitle: '',
+    ctaLabel: 'Book Now',
+    features: [
+      '1-on-1 Personal Trainer',
+      'Customized Workout Plan',
+      'Diet & Nutrition Guidance',
+      'Full Body Progress Tracking',
+    ],
+  },
+  {
     id: 'prog-pt-person',
     row: 'Special Programs',
-    name: 'Personal Training (Per Person)',
+    name: 'Group Personal Training (Per Person)',
     price: '₹5999',
     subtitle: 'Semi-Private Focused Coaching Session',
     features: [
@@ -252,7 +268,7 @@ export const MEMBERSHIP_PLANS = [
     id: 'yearly',
     name: '1 Year Plan (BEST VALUE)',
     duration: '1 Year',
-    price: '₹13,000',
+    price: '₹12,999',
   },
   {
     id: 'athletic',
@@ -261,15 +277,15 @@ export const MEMBERSHIP_PLANS = [
     price: '₹4,000',
   },
   {
-    id: 'personal-training',
-    name: 'Personal Training',
+    id: 'pt-plan-monthly',
+    name: 'PERSONAL TRAINING (PT) PLAN',
     duration: '1-on-1 Coaching',
-    price: '₹5999',
+    price: '₹9999 a Month',
   },
   {
     id: 'personal-training-person',
-    name: 'Personal Training (Per Person)',
-    duration: '1-on-1 Coaching',
+    name: 'Group Personal Training (Per Person)',
+    duration: 'Group Coaching',
     price: '₹5999',
   },
   {
@@ -430,7 +446,7 @@ export const TESTIMONIALS: MemberTestimonial[] = [
     id: 'priya',
     name: 'Priya Srivastava',
     role: 'Working Professional · Near Khaitan Hospital',
-    planUsed: 'Personal Training (₹5999)',
+    planUsed: 'Group Personal Training (₹5999)',
     outcomeMetric: '-8 kg in 3 Months · Better Mobility',
     quote:
       'RAV GYM is a clean, focused gym right in Vikas Nagar. The environment is disciplined and welcoming, and regular coaching kept my progress measurable.',

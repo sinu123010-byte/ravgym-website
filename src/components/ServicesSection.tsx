@@ -39,17 +39,6 @@ const TRANSFORMATION_SERVICES: TransformationService[] = [
     title: 'Electronic Body Measurements',
     price: '₹100',
   },
-  {
-    id: 'pt-plan-monthly',
-    title: 'PERSONAL TRAINING (PT) PLAN',
-    price: '₹9999 a Month',
-    features: [
-      '1-on-1 Personal Trainer',
-      'Customized Workout Plan',
-      'Diet & Nutrition Guidance',
-      'Full Body Progress Tracking',
-    ],
-  },
 ];
 
 const buildWhatsappHref = (title: string, price: string) =>
